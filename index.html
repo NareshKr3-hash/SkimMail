@@ -1,10 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mailbox explorer for Windows | SkimMail</title><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=2"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
-<body><nav><a href="./"><img src="skimmail.png" width="48" height="48" alt="">SkimMail</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav><main><small>Windows desktop app</small>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mailbox explorer for Windows | SkimMail</title><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=3"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
+<body><nav><a href="./"><img src="skimmail.png" width="48" height="48" alt="">SkimMail</a><a href="#setup">Setup</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
+<main>
+<header>
+<small>Windows x64 · Preview</small>
 <h1>See what fills your inbox.</h1>
-<p>SkimMail turns your mailbox into a map. Compare senders by message count or estimated storage, then narrow the results by domain, year or message type.</p>
-<figure><div class="tiles" aria-label="Sample mail grouped by category"><b>Social<span>5,400</span></b><b>Promotions<span>3,600</span></b><b>Updates<span>1,800</span></b><b>Receipts<span>900</span></b><b>Other<span>900</span></b></div><figcaption>Sample mailbox · 12,600 messages grouped by category</figcaption></figure><section><h2>Review a group before changing it</h2><p>Right-click a block to stage a star, label, archive or move to Trash. Review the affected messages and discard any unwanted changes before applying them.</p></section>
-<h2>How SkimMail uses Gmail</h2>
-<p>Sign-in is optional. Google metadata access lets the app build a searchable local index from selected headers, dates, labels and message sizes. To apply edits, SkimMail requests separate management permission for the same account. It does not send email.</p>
-<p>You can also explore sample data or a local MBOX archive offline. These modes simulate changes and never write to Gmail.</p>
-<p>Read the <a href="privacy.html">privacy policy</a> for details on local storage and removing access.</p></main>
-<footer>SkimMail for Windows <a href="mailto:nk4556@gmail.com">Contact support</a></footer></body></html>
+<p>Find the senders behind thousands of messages. Switch to storage view to see which groups take up the most space, then review each change before it reaches Gmail.</p>
+<a class="download" href="SkimMail-Windows-x64.zip" download>↓ &nbsp; Download SkimMail for Windows</a>
+<p class="note">ZIP · 660 KiB · .NET Framework 4.8 · Unsigned preview<br>Having trouble? <a href="https://github.com/NareshKr3-hash/SkimMail/raw/refs/heads/main/SkimMail-Windows-x64.zip">Download directly from GitHub</a></p>
+</header>
+<figure><a href="mailbox-preview.png"><img class="preview" src="mailbox-preview.png" width="1240" height="800" alt="SkimMail desktop showing a sender treemap, message type rankings and a filtered mail table"></a>
+<figcaption>37,281 simulated messages grouped by sender. Select the image for a full-size view.</figcaption></figure>
+<h2 id="setup">Get started on Windows</h2>
+<p>Close older versions. Download the ZIP, choose <strong>Extract All</strong> and open <strong>SkimMail.exe</strong> from the extracted folder. The ZIP includes a guide. Windows may warn about an unknown publisher. Only run files you trust.</p>
+<div class="choices">
+<article><h3>Explore an offline archive</h3><p>Choose <strong>Open MBOX file</strong> and select an extracted .mbox file on your PC. No Google sign-in is needed. Try out bulk actions in memory while the original file stays unchanged.</p></article>
+<article><h3>Connect a Gmail account</h3><p>This preview requires your own Google Desktop OAuth client. In <strong>Settings → Set up Google app</strong>, import its private JSON file once. <a href="https://github.com/NareshKr3-hash/SkimMail#connect-gmail">See setup instructions</a>.</p></article>
+</div>
+<p>For Gmail, select <strong>Sign in with Google</strong>, create an 8–20 digit local PIN and optionally enable Windows Hello. Approve metadata access in your browser. The first scan can take time. Click the progress window during long scans to stay active. Resume an interrupted scan from Settings.</p>
+<h2>From a crowded inbox to a reviewed list</h2>
+<ol>
+<li><strong>Find a group.</strong> Compare message counts and estimated storage. Group by sender, domain, message type or year. Click a block to narrow the list or use search.</li>
+<li><strong>Stage your changes.</strong> Right-click a block to star, unstar, move, archive or delete matching messages. Move adds a label and removes Inbox. Delete moves mail to Trash when applied.</li>
+<li><strong>Review the entire queue.</strong> Check messages across all filters and discard unwanted edits. Applying to Gmail requires confirmation, another local unlock and separate Google management permission for the same account.</li>
+</ol>
+<section><h2>Before applying to Gmail</h2><p>This preview has been tested with simulated messages. Live Gmail changes and Hello hardware still need validation. Start with one noncritical message. Undo works only before applying. A stopped batch may already have changed some messages.</p></section>
+<h2>What stays on your computer?</h2>
+<p>The Gmail scan reads your account address, sender, subject, dates, labels, mailing list ID, message and history IDs and estimated sizes. It skips bodies and attachments. Management permission also allows reading and sending mail. SkimMail uses it to apply your changes and has no send feature.</p>
+<p>Windows encrypts the local index and pending edits. Your SkimMail PIN or Windows Hello unlocks them. Tokens stay in memory. The app connects directly to Google and has no analytics or separate mailbox server.</p>
+<h2>When is my data removed?</h2>
+<p>SkimMail closes after five minutes of inactivity. Three incorrect SkimMail PINs or seven days without a successful unlock erase the local Gmail cache and pending edits. Windows schedules cleanup even when the app is closed. A sleeping, powered-off or signed-out PC can delay cleanup until Windows can run the task.</p>
+<p>Use Settings to erase the cache sooner. Gmail messages, original archives and backups stay intact. See the <a href="privacy.html">privacy policy</a> for details on storage and revoking access.</p>
+<details><summary>Verify the Windows ZIP</summary><p>Run <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> in PowerShell from your download folder. Compare the SHA-256 result with this value.</p><code>19327A568417E1C406BC376852D69A2C49965397A0D0BFD3B29F7F24C4609AF1</code></details>
+</main>
+<footer>SkimMail for Windows <a href="mailto:nk4556@gmail.com">Contact support</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub guide</a></footer></body></html>
