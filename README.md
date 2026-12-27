@@ -24,15 +24,17 @@ If the website download fails, [get the same ZIP from GitHub](https://github.com
 
 SHA-256 of the Windows ZIP
 
-`8C5B457F2A37F885C526C03A69AD19A6CE535260CF4F783998B97226D8DE0A3E`
+`2EF9E49D886D8927610B104FC17DB2A37FA542963DA84FA51665796EC9338C9C`
 
 ## Connect Gmail
 
 SkimMail includes its public Google Desktop client ID. You do not need a Cloud project, a JSON file or an API key. Older custom client files are ignored.
 
-1. Choose **Sign in with Google**. Create or enter your local SkimMail PIN. Windows Hello is optional.
-2. In your default browser, select your Google account. Review the metadata permission and approve it to start scanning. Return to SkimMail. If Google blocks access, use the offline sample or contact support.
+1. Choose **Sign in with Google**. In your browser, select the Google account, review the metadata permission and approve access. If Google blocks access, use the offline sample or contact support.
+2. Return to SkimMail. On first use, enter the same **4-digit or 6-digit PIN** twice. We recommend six random digits. Windows Hello is optional. SkimMail checks your account address after sign-in and waits for PIN setup or unlock before scanning messages. Canceling setup stops the scan.
 3. The first scan can take a while. Interact with the progress window during long scans to avoid the five-minute idle timeout. Resume a checkpoint from Settings. Subsequent syncs require an empty queue.
+
+**Already have a PIN?** Your existing PIN still works, including longer PINs. Unlock your saved mailbox, then choose **Settings → Change SkimMail PIN** to set a new 4-digit or 6-digit PIN without losing pending edits. You can still open saved mail offline from Settings.
 
 ## Explore and review
 
