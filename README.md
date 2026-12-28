@@ -2,9 +2,11 @@
 
 See which senders fill your inbox, compare message counts with estimated storage and organize whole groups at once.
 
-**[Download SkimMail.exe](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail.exe)** · [ZIP with guide](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail-Windows-x64.zip) · [Release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.5.0)
+## [Get SkimMail from the Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W)
 
-Windows x64 · .NET Framework 4.8 · 1.0.5.0 public preview · Unsigned portable app
+Free for Windows x64 · Public preview 1.0.5.0 · [Release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.5.0)
+
+Prefer a portable copy? Download [SkimMail.exe](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail.exe) or the [ZIP with guide](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail-Windows-x64.zip). Both portable downloads are unsigned and require .NET Framework 4.8.
 
 > **Google has not verified SkimMail or its Gmail permissions.** Google may warn you or block access. To explore without connecting an account, [download the practice inbox](https://nareshkr3-hash.github.io/SkimMail/SkimMail-sample.mbox) and choose **Open MBOX file**. Its 120 messages are fictional.
 
@@ -14,12 +16,13 @@ Windows x64 · .NET Framework 4.8 · 1.0.5.0 public preview · Unsigned portable
 
 ## Get started
 
-1. If upgrading, right-click the old tray icon and choose **Exit SkimMail**. Closing the dashboard keeps it running.
-2. Download and open **SkimMail.exe**. No installer or admin setup is needed. If you chose the ZIP, **Extract All** first. Windows may warn about the unsigned publisher. Only run a copy you trust.
-3. Open a local MBOX archive to explore offline, or connect one Gmail account. MBOX actions are simulated in memory. Your source file stays unchanged.
+1. Install SkimMail from the [Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W) and open it from the Windows Start menu.
+2. Open a local MBOX archive to explore offline, or connect one Gmail account. MBOX actions are simulated in memory. Your source file stays unchanged.
+
+**Switching between the Store and portable versions?** Each keeps its own local cache, PIN and pending edits. Review pending edits in the old app, then right-click its tray icon and choose **Exit SkimMail**. Sign in again and set up a PIN in the new app.
 
 <details>
-<summary>Check the download before running it</summary>
+<summary>Verify and run the portable EXE or ZIP</summary>
 
 In PowerShell, run `Get-FileHash .\SkimMail.exe` or `Get-FileHash .\SkimMail-Windows-x64.zip` from your download folder. Compare the SHA-256 result below. The portable EXE’s version field shows 0.0.0.0 in this preview.
 
@@ -28,7 +31,9 @@ In PowerShell, run `Get-FileHash .\SkimMail.exe` or `Get-FileHash .\SkimMail-Win
 | SkimMail.exe | `16DB821A4EAB637D482C97336E5169FE0D08B22802B651A291304DCE3B5D4E06` |
 | SkimMail-Windows-x64.zip | `6DEB2255DE899DB6274DF72D065E8A6A5DFCAC3D6FB4D1302664444F149280F0` |
 
-The Releases page hosts the app. The Code menu downloads the website files.
+For the ZIP, choose **Extract All** first. Open **SkimMail.exe** directly. Windows may warn about the unsigned publisher. Only run a copy you trust.
+
+The [Releases page](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.5.0) hosts the portable files. The Code menu downloads the website files.
 </details>
 
 ## Connect Gmail
