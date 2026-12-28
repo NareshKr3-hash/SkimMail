@@ -1,12 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mailbox explorer for Windows | SkimMail</title><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=5"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mailbox explorer for Windows | SkimMail</title><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=6"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
 
 <body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
 <main><header>
-<div><small>Windows x64 · Public preview 1.0.5.0</small>
+<div><small>Free · Windows x64 · Preview 1.0.5.0</small>
 <h1>Your mailbox,<br><span>at a glance.</span></h1>
 <p>See which senders take up space. Explore your mailbox as it loads and organize entire groups with a right-click.</p>
-<a class="download" href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail.exe">↓ &nbsp; Download SkimMail.exe</a>
-<p class="note">Portable · Unsigned · .NET Framework 4.8<br><a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail-Windows-x64.zip">ZIP with guide</a> &nbsp; · &nbsp; <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.5.0">Release notes</a> &nbsp; · &nbsp; <a href="#verify">Checksums</a></p>
+<a class="download" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Get it from the Microsoft Store <span aria-hidden="true">↗</span></a>
+<p class="portable"><span>Portable downloads</span> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail.exe">SkimMail.exe</a> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail-Windows-x64.zip">ZIP with guide</a></p>
+<p class="note">Both portable downloads are unsigned. <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.5.0">Release notes</a></span></p>
 <p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the sample inbox offline</a>.</p></div>
 <figure id="video">
 <a class="player" href="https://youtu.be/17uejyF5HNM" aria-label="Play the SkimMail privacy video on YouTube">
@@ -36,7 +37,9 @@ poster.addEventListener('click', event => {
 <div><h3>7 days without unlocking</h3><p>Windows schedules cleanup even when the app is closed. If the PC is unavailable, cleanup waits until Windows can run the task.</p></div></div>
 <p class="rule"><strong>Local cleanup leaves Gmail and original archives untouched.</strong> After five idle minutes, the connected dashboard hides in the tray. Use Lock &amp; exit to end the session.</p></div>
 <h2 id="setup">Get started on Windows</h2>
-<p>Upgrading? Right-click the old tray icon and choose <strong>Exit SkimMail</strong>. Download and open <strong>SkimMail.exe</strong>. If you chose the ZIP, use <strong>Extract All</strong> first. Windows may warn about the unsigned publisher. Only run a download you trust.</p>
+<p>Install SkimMail for free from the <a href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Microsoft Store</a>, then open it from the Windows Start menu.</p>
+<p><strong>Switching between the Store and portable versions?</strong> Each keeps its own local cache, PIN and pending edits. Review pending edits in the old app, then right-click its tray icon and choose <strong>Exit SkimMail</strong>. Sign in again and set up a PIN in the new app.</p>
+<details><summary>Run the portable EXE or ZIP instead</summary><p>The portable app requires .NET Framework 4.8. If you chose the ZIP, use <strong>Extract All</strong> first. <a href="#verify">Check the file’s SHA-256 hash</a>, then open <strong>SkimMail.exe</strong>. Windows may warn about the unsigned publisher. Only run a download you trust.</p></details>
 <div class="choices">
 <article><h3>Sign in with Google first</h3><p>Choose <strong>Sign in with Google</strong> for metadata access. To make changes, select <strong>Include Gmail edits at sign-in</strong> first or <strong>Enable Gmail edits</strong> later. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
 <article><h3>Try it without signing in</h3><p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. Edits are simulated in memory and leave the file unchanged.</p></article>
@@ -61,7 +64,7 @@ poster.addEventListener('click', event => {
 <h2>When is my data removed?</h2>
 <p>Three consecutive incorrect SkimMail PINs or seven days without a successful unlock trigger removal of the local Gmail index, saved refresh token, PIN record and pending edits. Background sync never extends this deadline. Windows schedules cleanup even when the app is closed. A sleeping, powered-off or signed-out PC can delay cleanup until Windows can run the task.</p>
 <p>Use Settings to erase the cache sooner. Gmail messages, original archives and backups stay intact. See the <a href="privacy.html">privacy policy</a> for details on storage and revoking access.</p>
-<details id="verify"><summary>Verify your download</summary><p>In PowerShell, run <code>Get-FileHash .&#92;SkimMail.exe</code> or <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> from your download folder. Compare the SHA-256 result below. The portable EXE’s version field shows 0.0.0.0 in this preview.</p>
+<details><summary>Verify a portable EXE or ZIP download</summary><p id="verify">In PowerShell, run <code>Get-FileHash .&#92;SkimMail.exe</code> or <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> from your download folder. Compare the SHA-256 result below. The portable EXE’s version field shows 0.0.0.0 in this preview.</p>
 <p>SkimMail.exe<br><code>16DB821A4EAB637D482C97336E5169FE0D08B22802B651A291304DCE3B5D4E06</code></p>
 <p>SkimMail-Windows-x64.zip<br><code>6DEB2255DE899DB6274DF72D065E8A6A5DFCAC3D6FB4D1302664444F149280F0</code></p></details>
 </main>
