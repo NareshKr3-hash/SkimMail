@@ -2,12 +2,12 @@
 
 <body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
 <main><header>
-<div><small>Free · Windows x64 · Preview 1.0.5.0</small>
+<div><small>Free · Windows x64 · Public preview</small>
 <h1>Your mailbox,<br><span>at a glance.</span></h1>
 <p>See which senders take up space. Explore your mailbox as it loads and organize entire groups with a right-click.</p>
 <a class="download" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Get it from the Microsoft Store <span aria-hidden="true">↗</span></a>
-<p class="portable"><span>Portable downloads</span> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail.exe">SkimMail.exe</a> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.5.0/SkimMail-Windows-x64.zip">ZIP with guide</a></p>
-<p class="note">Both portable downloads are unsigned. <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.5.0">Release notes</a></span></p>
+<p class="portable"><span>Portable preview 1.0.6.0</span> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.6.0/SkimMail.exe">SkimMail.exe</a> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.6.0/SkimMail-Windows-x64.zip">ZIP with guide</a></p>
+<p class="note">Both portable downloads are unsigned. <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.6.0">Release notes</a></span></p>
 <p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the sample inbox offline</a>.</p></div>
 <figure id="video">
 <a class="player" href="https://youtu.be/17uejyF5HNM" aria-label="Play the SkimMail privacy video on YouTube">
@@ -41,7 +41,7 @@ poster.addEventListener('click', event => {
 <p><strong>Switching between the Store and portable versions?</strong> Each keeps its own local cache, PIN and pending edits. Review pending edits in the old app, then right-click its tray icon and choose <strong>Exit SkimMail</strong>. Sign in again and set up a PIN in the new app.</p>
 <details><summary>Run the portable EXE or ZIP instead</summary><p>The portable app requires .NET Framework 4.8. If you chose the ZIP, use <strong>Extract All</strong> first. <a href="#verify">Check the file’s SHA-256 hash</a>, then open <strong>SkimMail.exe</strong>. Windows may warn about the unsigned publisher. Only run a download you trust.</p></details>
 <div class="choices">
-<article><h3>Sign in with Google first</h3><p>Choose <strong>Sign in with Google</strong> for metadata access. To make changes, select <strong>Include Gmail edits at sign-in</strong> first or <strong>Enable Gmail edits</strong> later. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
+<article><h3>Sign in with Google first</h3><p>In 1.0.6.0, <strong>Include Gmail edits at sign-in</strong> starts checked. Clear it for read-only access. Choose <strong>Sign in with Google</strong>. If you previously granted read-only access, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
 <article><h3>Try it without signing in</h3><p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. Edits are simulated in memory and leave the file unchanged.</p></article>
 </div>
 <p><strong>Returning?</strong> Choose <strong>Unlock and sync</strong> with your PIN or Windows Hello. You may need to sign in once after upgrading or if Google access expires. Your existing PIN still works. Change it in Settings.</p>
@@ -55,17 +55,17 @@ poster.addEventListener('click', event => {
 <ol>
 <li><strong>Find a group.</strong> Compare message counts and estimated storage. Group by sender, domain, message type or year. Click a block to narrow the list or use search.</li>
 <li><strong>Stage your changes.</strong> Right-click a block to star, unstar, move, archive or delete only the matching messages loaded so far. Move adds a label and removes Inbox. Delete moves mail to Trash when applied.</li>
-<li><strong>Choose when to sync.</strong> Sync starts on. With Gmail edit access, new actions can apply automatically after a 10-second Undo window, even in the tray. Trash requires separate confirmation. Edits in an unlocked session do not prompt for a PIN or open Google sign-in.</li>
+<li><strong>Choose when to sync.</strong> Sync starts on. In 1.0.6.0, green means on and red means off. The border turns green when Gmail editing is on and yellow when it is paused or unavailable. When both are on, new actions can apply automatically after 30 seconds (10 seconds in 1.0.5.0), even in the tray. Another action restarts the timer. Choose <strong>Undo</strong> for the last action or <strong>Cancel queued</strong> for the current batch. Trash requires separate confirmation. Edits in an unlocked session do not prompt for a PIN or open Google sign-in.</li>
 </ol>
 <section><h2>Want to review every change?</h2><p>Turn <strong>Sync off</strong> before editing. This pauses new checks and automatic sends. Requests in progress can finish. Earlier pending edits stay in <strong>Review</strong> when sync resumes. Manual Apply covers the entire queue across filters. Discard unwanted changes first.</p><p>Try a single noncritical message. Undo only works before sending. If a batch stops, check Gmail before retrying.</p></section>
 <h2>What stays on your computer?</h2>
 <p>The Gmail scan reads your account address, sender, subject, dates, labels, mailing list ID, message and history IDs and estimated sizes. It skips bodies and attachments. Management permission also allows reading and sending mail. SkimMail uses it to apply your changes and has no send feature.</p>
-<p>The Google refresh token is encrypted with your local index and pending edits. Access tokens stay in memory. Your session key stays in memory while the dashboard is hidden. Use <strong>Lock &amp; exit</strong> to end the session. The app connects directly to Google and has no analytics or separate mailbox server.</p>
+<p>The Google refresh token is encrypted with your local index and pending edits. Access tokens stay in memory. Your session key stays in memory while the dashboard is hidden. Use <strong>Lock &amp; exit</strong> to end the session. Choose <strong>Log out</strong> to forget the saved sign-in and lock the cache while keeping pending changes. The app connects directly to Google and has no analytics or separate mailbox server.</p>
 <h2>When is my data removed?</h2>
 <p>Three consecutive incorrect SkimMail PINs or seven days without a successful unlock trigger removal of the local Gmail index, saved refresh token, PIN record and pending edits. Background sync never extends this deadline. Windows schedules cleanup even when the app is closed. A sleeping, powered-off or signed-out PC can delay cleanup until Windows can run the task.</p>
 <p>Use Settings to erase the cache sooner. Gmail messages, original archives and backups stay intact. See the <a href="privacy.html">privacy policy</a> for details on storage and revoking access.</p>
-<details><summary>Verify a portable EXE or ZIP download</summary><p id="verify">In PowerShell, run <code>Get-FileHash .&#92;SkimMail.exe</code> or <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> from your download folder. Compare the SHA-256 result below. The portable EXE’s version field shows 0.0.0.0 in this preview.</p>
-<p>SkimMail.exe<br><code>16DB821A4EAB637D482C97336E5169FE0D08B22802B651A291304DCE3B5D4E06</code></p>
-<p>SkimMail-Windows-x64.zip<br><code>6DEB2255DE899DB6274DF72D065E8A6A5DFCAC3D6FB4D1302664444F149280F0</code></p></details>
+<details><summary>Verify a portable EXE or ZIP download</summary><p id="verify">In PowerShell, run <code>Get-FileHash .&#92;SkimMail.exe</code> or <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> from your download folder. Compare the SHA-256 result below.</p>
+<p>SkimMail.exe<br><code>77E4C4A43E77DE7E5DEE725F45EC1602F0505083BD60B9F83BC7FAA03317C912</code></p>
+<p>SkimMail-Windows-x64.zip<br><code>16DD15ED00E6F610B29469AF22391102A484D53D986B786A7C0C2CE48B4CFE86</code></p></details>
 </main>
 <footer>SkimMail for Windows <a href="terms.html">Terms of service</a> <a href="mailto:nk4556@gmail.com">Contact support</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub guide</a></footer></body></html>
