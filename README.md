@@ -11,7 +11,7 @@ The Store listing and Start menu currently call Lite **SkimMail**. For Reading m
 
 > **Google has not verified SkimMail or its Gmail permissions.** Google may warn you or block access. To explore without connecting an account, [download the practice inbox](https://nareshkr3-hash.github.io/SkimMail/SkimMail-sample.mbox) and choose **Open MBOX file**. Its 120 messages are fictional.
 
-[Website](https://nareshkr3-hash.github.io/SkimMail/) · [46-second privacy video on YouTube](https://youtu.be/17uejyF5HNM) · [Transcript](https://nareshkr3-hash.github.io/SkimMail/#video) · [Privacy](https://nareshkr3-hash.github.io/SkimMail/privacy.html) · [Terms](https://nareshkr3-hash.github.io/SkimMail/terms.html)
+[Website](https://nareshkr3-hash.github.io/SkimMail/) · [Meet SkimMail 2.0](https://nareshkr3-hash.github.io/SkimMail/#video) · [Watch on YouTube](https://youtu.be/3YIaqzb6AM0) · [Privacy](https://nareshkr3-hash.github.io/SkimMail/privacy.html) · [Terms](https://nareshkr3-hash.github.io/SkimMail/terms.html)
 
 ## SkimMail · Full public preview
 
