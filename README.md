@@ -2,19 +2,33 @@
 
 See which senders take up the most space in Gmail or a local MBOX archive. Switch the map between message counts and estimated sizes, then organize a group with a right-click.
 
-## [Get SkimMail from the Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W)
+## Management only · Available now
 
-Free for Windows x64 · Portable preview 1.0.14.0 · [Release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0)
+**[Get SkimMail from the Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W)** · Free for Windows x64
 
-**For the new storage dashboard, use the 1.0.14.0 portable preview.** The Store version updates separately. Download [SkimMail.exe](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe) or the [ZIP with guide](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail-Windows-x64.zip). Both portable downloads are unsigned and require .NET Framework 4.8.
+Label, star, move, archive or trash messages in groups. Keep reading and sending mail in Gmail. This version has no message reader, attachment viewer or composer.
+
+**Portable downloads** · [Download EXE](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe) · [ZIP with guide](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail-Windows-x64.zip) · [Release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0)
+
+These links point directly to the management-only release, which includes optional Google storage totals. Both files are unsigned previews and require .NET Framework 4.8. The Store updates separately.
 
 > **Google has not verified SkimMail or its Gmail permissions.** Google may warn you or block access. To explore without connecting an account, [download the practice inbox](https://nareshkr3-hash.github.io/SkimMail/SkimMail-sample.mbox) and choose **Open MBOX file**. Its 120 messages are fictional.
 
 [Website](https://nareshkr3-hash.github.io/SkimMail/) · [46-second privacy video on YouTube](https://youtu.be/17uejyF5HNM) · [Transcript](https://nareshkr3-hash.github.io/SkimMail/#video) · [Privacy](https://nareshkr3-hash.github.io/SkimMail/privacy.html) · [Terms](https://nareshkr3-hash.github.io/SkimMail/terms.html)
 
+## Explore the management-only mailbox map
+
+- **Google storage, at a glance.** The optional header shows Gmail usage, other Google services, available space and your total limit. It stays fixed while you filter your mailbox.
+- **A map with two views.** Choose **Messages** for counts or **Storage** for estimated sizes on the tiles. Hover over a small tile to see both. The folder summary shows counts only.
+- **More room for mail.** Drag the dividers to resize the map, rankings, folders and message list. Press **Ctrl+B** to collapse the sidebar to icons. Double-click a divider or choose **Reset layout** to restore the default sizes.
+
+![Storage view with simulated Google quota, group sizes and a counts-only folder summary](mailbox-storage.png)
+
+Compare the same simulated mailbox in [Messages](mailbox-preview.png) and [Storage](mailbox-storage.png), or see the [dark theme](mailbox-storage-dark.png).
+
 ## A first look at SkimMail 2.0
 
-**Version 2.0.1.0 is in local testing.** The Microsoft Store and portable downloads above are 1.x builds. For those versions, open Gmail to read messages, view attachments or send email. The [interactive 2.0 preview](https://nareshkr3-hash.github.io/SkimMail/#reading) shows both modes with a fictional mailbox.
+**Version 2.0.1.0 is in local testing.** It combines mailbox management with a reader and composer. The [interactive 2.0 preview](https://nareshkr3-hash.github.io/SkimMail/#reading) shows both modes with a fictional mailbox. The [management-only downloads](https://nareshkr3-hash.github.io/SkimMail/#manage) remain available separately.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="v2-read-dark.png">
@@ -34,17 +48,7 @@ Free for Windows x64 · Portable preview 1.0.14.0 · [Release notes](https://git
 
 The background scan still reads metadata. The 2.0 reader uses Gmail’s [modify permission](https://developers.google.com/workspace/gmail/api/auth/scopes) to open the selected message on demand, retrieve files and send confirmed mail. Metadata-only access cannot do this. Opening mail can still contact Gmail with background Sync paused. Message bodies, previews and drafts stay out of the saved index. [How the reader handles your data](https://nareshkr3-hash.github.io/SkimMail/privacy.html#reader)
 
-## What’s available in portable preview 1.0.14.0
-
-- **Google storage, at a glance.** The optional header shows Gmail usage, other Google services, available space and your total limit. It stays fixed while you filter your mailbox.
-- **A map with two views.** Choose **Messages** for counts or **Storage** for estimated sizes on the tiles. Hover over a small tile to see both. The folder summary shows counts only.
-- **More room for mail.** Drag the dividers to resize the map, rankings, folders and message list. Press **Ctrl+B** to collapse the sidebar to icons. Double-click a divider or choose **Reset layout** to restore the default sizes.
-
-![Storage view with simulated Google quota, group sizes and a counts-only folder summary](mailbox-storage.png)
-
-Compare the same simulated mailbox in [Messages](mailbox-preview.png) and [Storage](mailbox-storage.png), or see the [dark theme](mailbox-storage-dark.png).
-
-## Get started with the public Windows app
+## Get started with the management-only app
 
 1. Install SkimMail from the [Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W) and open it from the Windows Start menu.
 2. Open a local MBOX archive to explore offline, or connect one Gmail account. MBOX actions are simulated in memory. Your source file stays unchanged.
@@ -56,7 +60,7 @@ Compare the same simulated mailbox in [Messages](mailbox-preview.png) and [Stora
 <details>
 <summary>Verify and run the portable EXE or ZIP</summary>
 
-In PowerShell, run `Get-FileHash .\SkimMail.exe` or `Get-FileHash .\SkimMail-Windows-x64.zip` from your download folder. Compare the SHA-256 result below.
+These checksums identify the management-only release **1.0.14.0**. In PowerShell, run `Get-FileHash .\SkimMail.exe` or `Get-FileHash .\SkimMail-Windows-x64.zip` from your download folder. Compare the SHA-256 result below.
 
 | File | SHA-256 |
 | --- | --- |

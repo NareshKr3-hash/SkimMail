@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkimMail for Windows | Explore and organize Gmail</title><meta name="description" content="See which senders use the most space, organize Gmail in groups and try a sample inbox offline. Preview the new Reading mode in development for SkimMail 2.0."><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=201"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
 
-<body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#reading">SkimMail 2.0</a><a href="#folders">Mailbox map</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
+<body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#folders">Mailbox map</a><a href="#reading">SkimMail 2.0</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
 <main><header>
-<div><small>Free · Windows x64 · Public preview</small>
+<div id="manage"><small>Management only · Free for Windows x64</small>
 <h1>Your mailbox,<br><span>at a glance.</span></h1>
-<p>Find the senders filling your inbox. Compare message counts and storage, then organize a whole group with a right-click.</p>
+<p>See who fills your inbox and organize entire groups with a right-click. Keep using Gmail to read and send mail.</p>
 <a class="download" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Get it from the Microsoft Store <span aria-hidden="true">↗</span></a>
-<p class="portable"><span>Portable preview 1.0.14.0</span> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe">SkimMail.exe</a> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail-Windows-x64.zip">ZIP with guide</a></p>
-<p class="note">The portable preview includes Google storage totals. Both files are unsigned. The Store updates separately.<br> <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Release notes</a></span></p>
+<p class="portable"><a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe">Download EXE</a> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail-Windows-x64.zip">ZIP with guide</a></p>
+<p class="note">Both files are unsigned previews. <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Release notes</a></span></p>
 <p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the sample inbox offline</a>.</p></div>
 <figure id="video">
 <a class="player" href="https://youtu.be/17uejyF5HNM" aria-label="Play the SkimMail privacy video on YouTube">
@@ -31,13 +31,44 @@ poster.addEventListener('click', event => {
 </script>
 <details><summary>Read the video transcript</summary><p>Ever wonder who's filling up your inbox? With SkimMail, you can see it at a glance. Your mailbox index stays on your PC. SkimMail syncs directly with Google, and you decide what changes. That index is encrypted. Your PIN protects it, along with any pending edits. Enter the wrong PIN three times in a row, and both are erased. The same goes for seven days without unlocking SkimMail. Your emails? They're still in Gmail. Just sign in, choose a new PIN, and scan again. Only your pending edits are lost. Try SkimMail for Windows. Explore the sample inbox offline.</p></details>
 </figure></header>
+<section id="folders" aria-labelledby="folders-title">
+<div class="feature-copy">
+<small>Management only · Available now</small>
+<h2 id="folders-title">Which emails take up the most space?</h2>
+<p>Switch the sample map from <strong>Messages</strong> to <strong>Storage</strong>. Social has the most messages, but Other takes up more than half the space.</p>
+<p>Right-click a group to label, star, archive or move messages to Trash. The management-only app uses message headers and sizes for the map. It has no reader or composer.</p>
+<p>The <a href="#manage">EXE and ZIP</a> also show optional Google storage totals above the map. The Store version updates separately.</p>
+<p><a href="#quota">Connect Google storage</a> or explore with local estimates. Drag the dividers to resize the panels. Press <kbd>Ctrl+B</kbd> to collapse folders to icons.</p>
+</div>
+<figure>
+<fieldset class="compare">
+<legend>Simulated mailbox · 37,281 messages</legend>
+<input type="radio" id="counts" name="metric" checked><label for="counts">Messages</label>
+<input type="radio" id="sizes" name="metric"><label for="sizes">Storage</label>
+<div class="count-shot">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="mailbox-dark.png">
+<img class="preview" loading="lazy" src="mailbox-preview.png" width="1380" height="849" alt="Messages view. Social is the largest group with 10,600 messages.">
+</picture>
+<p>Full size · <a href="mailbox-preview.png">Light</a> · <a href="mailbox-dark.png">Dark</a></p>
+</div>
+<div class="size-shot">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="mailbox-storage-dark.png">
+<img class="preview" loading="lazy" src="mailbox-storage.png" width="1380" height="849" alt="Storage view. Other takes up 5.1 GiB, or 51.9 percent of the sample mailbox.">
+</picture>
+<p>Full size · <a href="mailbox-storage.png">Light</a> · <a href="mailbox-storage-dark.png">Dark</a></p>
+</div>
+</fieldset>
+</figure>
+</section>
 <section id="reading" aria-labelledby="reading-title">
 <div class="feature-copy">
 <small>SkimMail 2.0.1.0 · In development</small>
 <h2 id="reading-title">From the map to a message</h2>
 <p>Find a group of travel emails, then open the itinerary you want to keep. In SkimMail 2.0, pull the storage bar down for <strong>Reading mode</strong> and up for <strong>Manage mode</strong>. Your selection and filters stay in place.</p>
 <p>Click the arrows or press <kbd>Ctrl+H</kbd> to switch. Use <kbd>Space</kbd> for a quick look or <kbd>Ctrl+M</kbd> to see the map while reading.</p>
-<p class="availability"><strong>Local testing only.</strong> The Store and portable downloads above still use the 1.x mailbox explorer. Open Gmail to read and send mail with those versions.</p>
+<p class="availability"><strong>Local testing only.</strong> SkimMail 2.0 adds a reader and composer. If you only want to organize mail, <a href="#manage">get the management-only version</a>.</p>
 </div>
 <figure>
 <fieldset class="compare">
@@ -66,44 +97,14 @@ poster.addEventListener('click', event => {
 <div><h3>Review before sending</h3><p>Compose, reply or forward in plain text. <strong>Review send</strong> shows the recipients and message. <strong>Send now</strong> sends immediately. The 30-second Undo period applies only to mailbox edits.</p></div>
 </div>
 </section>
-<section id="folders" aria-labelledby="folders-title">
-<div class="feature-copy">
-<small>Portable preview · 1.0.14.0</small>
-<h2 id="folders-title">Which emails take up the most space?</h2>
-<p>Switch the sample map from <strong>Messages</strong> to <strong>Storage</strong>. Social has the most messages, but Other takes up more than half the space.</p>
-<p>The header shows your Google storage across services. Filtering the map changes the tiles and folder counts while your account totals stay in view.</p>
-<p><a href="#quota">Connect Google storage</a> or explore with local estimates. Drag the dividers to resize the panels. Press <kbd>Ctrl+B</kbd> to collapse folders to icons.</p>
-</div>
-<figure>
-<fieldset class="compare">
-<legend>Simulated mailbox · 37,281 messages</legend>
-<input type="radio" id="counts" name="metric" checked><label for="counts">Messages</label>
-<input type="radio" id="sizes" name="metric"><label for="sizes">Storage</label>
-<div class="count-shot">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="mailbox-dark.png">
-<img class="preview" loading="lazy" src="mailbox-preview.png" width="1380" height="849" alt="Messages view. Social is the largest group with 10,600 messages.">
-</picture>
-<p>Full size · <a href="mailbox-preview.png">Light</a> · <a href="mailbox-dark.png">Dark</a></p>
-</div>
-<div class="size-shot">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="mailbox-storage-dark.png">
-<img class="preview" loading="lazy" src="mailbox-storage.png" width="1380" height="849" alt="Storage view. Other takes up 5.1 GiB, or 51.9 percent of the sample mailbox.">
-</picture>
-<p>Full size · <a href="mailbox-storage.png">Light</a> · <a href="mailbox-storage-dark.png">Dark</a></p>
-</div>
-</fieldset>
-</figure>
-</section>
 <div class="safety"><h2>How SkimMail protects your mail</h2>
 <div class="three"><div><h3>Encrypted on this PC</h3><p>Windows encrypts your Gmail index, pending edits and saved Google refresh token. After Google sign-in, protect your cache with a 4-digit or 6-digit SkimMail PIN and optionally enable Windows Hello.</p></div>
 <div><h3>3 incorrect PINs</h3><p>Three consecutive wrong app PINs erase the local cache and pending edits and sign you out. A successful unlock resets the count.</p></div>
 <div><h3>7 days without unlocking</h3><p>Windows schedules cleanup even when the app is closed. If the PC is unavailable, cleanup waits until Windows can run the task.</p></div></div>
 <p class="rule"><strong>Local cleanup leaves Gmail, original archives and copies you saved yourself untouched.</strong> After five idle minutes, the connected dashboard hides in the tray. Use Lock &amp; exit to end the session.</p></div>
-<h2 id="setup">Get started with the public Windows app</h2>
+<h2 id="setup">Get started with the management-only app</h2>
 <p>Install SkimMail for free from the <a href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Microsoft Store</a>, then open it from the Windows Start menu.</p>
-<p><strong>Upgrading from an older version?</strong> Right-click its tray icon and choose <strong>Exit SkimMail</strong> before opening 1.0.14.0. Closing the window keeps the app running.</p>
+<p><strong>Upgrading from an older version?</strong> Right-click its tray icon and choose <strong>Exit SkimMail</strong> before opening the new version. Closing the window keeps the app running.</p>
 <p><strong>Switching between the Store and portable versions?</strong> Each keeps its own local cache, PIN and pending edits. Review pending edits in the old app, then right-click its tray icon and choose <strong>Exit SkimMail</strong>. Sign in again and set up a PIN in the new app.</p>
 <details><summary>Run the portable EXE or ZIP instead</summary><p>The portable app requires .NET Framework 4.8. If you chose the ZIP, use <strong>Extract All</strong> first. <a href="#verify">Check the file’s SHA-256 hash</a>, then open <strong>SkimMail.exe</strong>. Windows may warn about the unsigned publisher. Only run a download you trust.</p></details>
 <div class="choices">
@@ -111,7 +112,7 @@ poster.addEventListener('click', event => {
 <article><h3>Try it without signing in</h3><p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. Edits are simulated in memory and leave the file unchanged.</p></article>
 </div>
 <p><strong>Returning?</strong> Choose <strong>Unlock and sync</strong> with your PIN or Windows Hello. You may need to sign in once after upgrading or if Google access expires. Your existing PIN still works. Change it in Settings.</p>
-<h2 id="quota">Connect Google storage in the portable preview</h2>
+<h2 id="quota">Connect Google storage in the portable app</h2>
 <p>On first sign-in, select <strong>Show Google storage at sign-in</strong>. It’s optional and off by default. If you’ve already signed in, turn on Sync, click the storage figures at the top and choose <strong>Connect Google storage</strong>. Use the same Google account in your browser.</p>
 <p>Google asks for permission to use SkimMail’s app data folder in Drive. SkimMail requests only storage figures, holds them in memory and never lists, reads or writes your Drive files. The header refreshes about every five minutes during sync. Choose <strong>Sync now</strong> to refresh sooner.</p>
 <details><summary>Why can the map and Google storage totals differ?</summary>
@@ -141,7 +142,7 @@ poster.addEventListener('click', event => {
 <h2>When is my data removed?</h2>
 <p>Three consecutive incorrect SkimMail PINs or seven days without a successful unlock trigger removal of the local Gmail index, saved refresh token, PIN record and pending edits. Background sync never extends this deadline. Windows schedules cleanup even when the app is closed. A sleeping, powered-off or signed-out PC can delay cleanup until Windows can run the task.</p>
 <p>Use Settings to erase the cache sooner. Gmail messages, original archives and backups stay intact. See the <a href="privacy.html">privacy policy</a> for details on storage and revoking access.</p>
-<details><summary>Verify a portable EXE or ZIP download</summary><p id="verify">In PowerShell, run <code>Get-FileHash .&#92;SkimMail.exe</code> or <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> from your download folder. Compare the SHA-256 result below.</p>
+<details><summary>Verify a portable EXE or ZIP download</summary><p id="verify">These checksums are for the <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">management-only release 1.0.14.0</a>. In PowerShell, run <code>Get-FileHash .&#92;SkimMail.exe</code> or <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> from your download folder. Compare the SHA-256 result below.</p>
 <p>SkimMail.exe<br><code>0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44</code></p>
 <p>SkimMail-Windows-x64.zip<br><code>5FFEEC415BD035CD3DB96908B8B570B8477301D0C4A3675820B05F4301D58B01</code></p></details>
 </main>
