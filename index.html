@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkimMail for Windows | Read and organize Gmail</title><meta name="description" content="Download SkimMail for Windows to organize, read and reply to Gmail. Choose SkimMail Lite for mailbox management only. Both editions are free."><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=202"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkimMail for Windows | Read and organize Gmail</title><meta name="description" content="Download SkimMail for Windows to organize, read and reply to Gmail. Choose SkimMail Lite for mailbox management only. Both editions are free."><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=204"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
 
 <body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#reading">Full version</a><a href="#folders">SkimMail Lite</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
 <main><header>
@@ -15,26 +15,29 @@
 </div>
 <p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the mailbox map offline</a>.</p></div>
 <figure id="video">
-<a class="player" href="https://youtu.be/17uejyF5HNM" aria-label="Play the SkimMail privacy video on YouTube">
-<img src="privacy-poster.jpg" alt="" width="1920" height="1080"><span>▶ &nbsp; Play video</span></a>
-<figcaption>How SkimMail protects your mail · 46 seconds · <a href="https://youtu.be/17uejyF5HNM">Watch on YouTube</a><br>YouTube loads when you choose Play.</figcaption>
+<a class="player" href="https://youtu.be/3YIaqzb6AM0" aria-label="Play Meet SkimMail 2.0">
+<img src="v2-read-dark.png" alt="" width="1380" height="849" fetchpriority="high">
+<span><i aria-hidden="true">▶</i> Play tour</span></a>
+<figcaption><strong>Meet SkimMail 2.0</strong> · <a href="https://youtu.be/3YIaqzb6AM0">Watch on YouTube</a><br>YouTube loads only when you choose Play.</figcaption>
 <script>
 const poster = document.querySelector('#video .player');
 poster.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const player = document.createElement('iframe');
-  player.title = 'How SkimMail protects your mail';
+  player.title = 'Meet SkimMail 2.0';
   player.className = 'player';
   player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   player.allowFullscreen = true;
   player.referrerPolicy = 'strict-origin-when-cross-origin';
-  player.src = 'https://www.youtube-nocookie.com/embed/17uejyF5HNM?autoplay=1&playsinline=1';
+  player.src = 'https://www.youtube-nocookie.com/embed/3YIaqzb6AM0?autoplay=1&playsinline=1';
   poster.replaceWith(player);
   player.focus();
 });
 </script>
-<details><summary>Read the video transcript</summary><p>Ever wonder who's filling up your inbox? With SkimMail, you can see it at a glance. Your mailbox index stays on your PC. SkimMail syncs directly with Google, and you decide what changes. That index is encrypted. Your PIN protects it, along with any pending edits. Enter the wrong PIN three times in a row, and both are erased. The same goes for seven days without unlocking SkimMail. Your emails? They're still in Gmail. Just sign in, choose a new PIN, and scan again. Only your pending edits are lost. Try SkimMail for Windows. Explore the sample inbox offline.</p></details>
+<details id="mail-privacy"><summary>How SkimMail protects your mail</summary>
+<p>SkimMail connects directly to Google and encrypts your mailbox index, pending edits and saved sign-in token on this PC. Three incorrect PIN attempts or seven days without unlocking clear this local data. Your messages stay in Gmail.</p>
+<p>Reading mode fetches the message you open. External images stay blocked until you choose to load them. <a href="privacy.html#reader">Read how message content is handled</a>.</p></details>
 </figure></header>
 <section id="reading" aria-labelledby="reading-title">
 <div class="feature-copy">
