@@ -1,26 +1,26 @@
 # SkimMail for Windows
 
-See which senders take up space in Gmail or a local MBOX archive. Explore Gmail folders and organize whole groups at once.
+See which senders take up the most space in Gmail or a local MBOX archive. Switch the map between message counts and estimated sizes, then organize a group with a right-click.
 
 ## [Get SkimMail from the Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W)
 
-Free for Windows x64 · Portable preview 1.0.8.0 · [Release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.8.0)
+Free for Windows x64 · Portable preview 1.0.14.0 · [Release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0)
 
-Prefer a portable copy? Download [SkimMail.exe](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.8.0/SkimMail.exe) or the [ZIP with guide](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.8.0/SkimMail-Windows-x64.zip). Both portable downloads are unsigned and require .NET Framework 4.8.
+**For the new storage dashboard, use the 1.0.14.0 portable preview.** The Store version updates separately. Download [SkimMail.exe](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe) or the [ZIP with guide](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail-Windows-x64.zip). Both portable downloads are unsigned and require .NET Framework 4.8.
 
 > **Google has not verified SkimMail or its Gmail permissions.** Google may warn you or block access. To explore without connecting an account, [download the practice inbox](https://nareshkr3-hash.github.io/SkimMail/SkimMail-sample.mbox) and choose **Open MBOX file**. Its 120 messages are fictional.
 
 [Website](https://nareshkr3-hash.github.io/SkimMail/) · [46-second privacy video on YouTube](https://youtu.be/17uejyF5HNM) · [Transcript](https://nareshkr3-hash.github.io/SkimMail/#video) · [Privacy](https://nareshkr3-hash.github.io/SkimMail/privacy.html) · [Terms](https://nareshkr3-hash.github.io/SkimMail/terms.html)
 
-## What’s new in 1.0.8.0
+## What’s new in the portable preview
 
-- **Gmail folders** show your own labels, nested folders, message counts and estimated storage. Use the arrows to expand a branch or the folder button beside **Messages** to hide the sidebar.
-- **Group by → Label** counts each message and its storage once. In the example, the same 46 messages appear in both Travel and Work. The map puts them together in one **Travel + Work** block.
-- **One tray icon** per Windows user session. Opening the app again returns to the running copy. A hidden Gmail mailbox still requires your PIN or Windows Hello.
+- **Google storage, at a glance.** The optional header shows Gmail usage, other Google services, available space and your total limit. It stays fixed while you filter your mailbox.
+- **A map with two views.** Choose **Messages** for counts or **Storage** for estimated sizes on the tiles. Hover over a small tile to see both. The folder summary shows counts only.
+- **More room for mail.** Drag the dividers to resize the map, rankings, folders and message list. Press **Ctrl+B** to collapse the sidebar to icons. Double-click a divider or choose **Reset layout** to restore the default sizes.
 
-![SkimMail showing nested Gmail labels and the Travel + Work tile in a simulated mailbox of 180 messages](mailbox-preview.png)
+![Storage view with simulated Google quota, group sizes and a counts-only folder summary](mailbox-storage.png)
 
-[View the same mailbox in dark mode](mailbox-dark.png)
+Compare the same simulated mailbox in [Messages](mailbox-preview.png) and [Storage](mailbox-storage.png), or see the [dark theme](mailbox-storage-dark.png).
 
 ## Get started
 
@@ -38,12 +38,12 @@ In PowerShell, run `Get-FileHash .\SkimMail.exe` or `Get-FileHash .\SkimMail-Win
 
 | File | SHA-256 |
 | --- | --- |
-| SkimMail.exe | `9B3A35789742D8C869D201EAAA8A8596D0CEA5BDD8B9280927F4BEC303BC33C5` |
-| SkimMail-Windows-x64.zip | `75D95CAF6140F6B923FDD97B6F4DFBA509F4CAF550143D9B1332C336CA3C8ADC` |
+| SkimMail.exe | `0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44` |
+| SkimMail-Windows-x64.zip | `5FFEEC415BD035CD3DB96908B8B570B8477301D0C4A3675820B05F4301D58B01` |
 
 For the ZIP, choose **Extract All** first. Open **SkimMail.exe** directly. Windows may warn about the unsigned publisher. Only run a copy you trust.
 
-The [Releases page](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.8.0) hosts the portable files. The Code menu downloads the website files.
+The [Releases page](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0) hosts the portable files. The Code menu downloads the website files.
 </details>
 
 ## Connect Gmail
@@ -54,16 +54,27 @@ The [Releases page](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0
 2. After sign-in, create a **4- or 6-digit SkimMail PIN**. We recommend six random digits. Windows Hello is optional. Canceling setup stops the scan.
 3. On later visits, choose **Unlock and sync**. Use your PIN or Windows Hello. Editing an unlocked mailbox does not prompt for a PIN or open Google sign-in. Older versions without a saved grant, expired permissions and revoked access can require a new sign-in.
 
+## Show Google storage in 1.0.14.0
+
+**First sign-in** — Check **Show Google storage at sign-in** before opening the browser. It starts unchecked. You can skip it and still use Gmail.
+
+**Already connected** — Choose **Unlock and sync**, turn on Sync and click the storage figures in the header. Choose **Connect Google storage** and approve the request with the same Google account. Let any pending countdown finish or cancel it first.
+
+This uses the Google Drive API’s app data folder permission (`drive.appdata`). SkimMail requests only quota figures, keeps them in memory and does not list, read or write your Drive files. The header refreshes about every five minutes during sync or when you choose **Sync now**.
+
+- **Available** is the space left after usage across all Google services. If Google omits a Gmail breakdown, Gmail shows a dash and **All used** shows combined usage.
+- **Indexed est.** estimates the messages loaded on this PC. The map also uses message size estimates, so its totals can differ from Google's figures. For MBOX files the header compares the filtered selection with the whole archive.
+
 ## Explore while mail loads
 
 - **Sync starts on.** Large mailboxes can take time. Browse the first results while the scan continues. Encrypted checkpoints let you resume. SkimMail checks for changes about once a minute while connected. **Sync now** requests an earlier check.
-- Compare **Messages** with **Storage**. Group by sender, type, domain, year or Gmail label. Click a block to filter. Group actions cover only loaded messages matching your filters at that moment. Categories and sizes are estimates.
+- Compare **Messages** with **Storage**. Group by sender, type, domain, year or Gmail label. Click a block to filter. Group actions cover only loaded messages matching your filters at that moment. Categories and tile sizes are estimates. To read a message body or check an attachment before acting, open it in Gmail.
 - Right-click a block to star, unstar, archive, label, move or delete. Delete moves messages to Gmail Trash after confirmation. You can also select individual rows.
 - Switch between [light](welcome.png) and [dark](welcome-dark.png) modes. Choose Manrope + Inter, Inter or Georgia + Inter on the welcome screen.
 
 ## Organize Gmail folders and labels
 
-Choose a parent folder to include all nested labels. Messages shared by a parent and child count once in the parent. Sidebar folders can overlap, so use **All mail** for the overall count. **No label** means a message has no custom label. The map combines smaller groups into **Other combinations** when there are more than 120 combinations.
+Choose a parent folder to include all nested labels. Group the map by **Label** to see shared combinations such as **Travel + Work**. Messages shared by a parent and child count once in the parent. Sidebar folders can overlap, so use **All mail** for the overall count. **No label** means a message has no custom label. The map combines smaller groups into **Other combinations** when there are more than 120 combinations.
 
 | Action | What happens in Gmail |
 | --- | --- |
@@ -78,7 +89,7 @@ Folder changes have a separate 30-second countdown. Use **Undo** or **Cancel que
 
 ## Control when changes reach Gmail
 
-**With Sync on and edit permission, new edits can apply automatically after a 30-second Undo window in 1.0.8.0, even in the tray.** Another action restarts the timer. Choose **Undo** for the last action or **Cancel queued** for the entire countdown batch. Trash requires separate confirmation. Try a single noncritical message first.
+**With Sync on and edit permission, new edits can apply automatically after a 30-second Undo window even in the tray.** Another action restarts the timer. Choose **Undo** for the last action or **Cancel queued** for the entire countdown batch. Trash requires separate confirmation. Try a single noncritical message first.
 
 The Sync button is green when on and red when off. A green border means Gmail editing is on. A yellow border means editing is paused or unavailable. Pausing edits lets you keep incoming sync on.
 
@@ -88,7 +99,7 @@ Manual Apply covers the **entire queue across filters**. Discard unwanted change
 
 ## Privacy and the system tray
 
-The scan reads your account address, sender, subject, dates, mailing list ID, labels, message and history IDs and estimated sizes. It skips bodies and attachments. Gmail edit permission also allows reading and sending mail. SkimMail cannot send mail or permanently delete messages through its interface. The app connects directly to Google with no SkimMail server, analytics or AI processing.
+The scan reads your account address, sender, subject, dates, mailing list ID, labels, message and history IDs and estimated sizes. It skips bodies and attachments. Gmail edit permission also allows reading and sending mail. SkimMail cannot send mail or permanently delete messages through its interface. The app connects directly to Google with no SkimMail server, analytics or AI processing. Both downloads include the shared desktop OAuth registration. It can be extracted and used to identify another client as SkimMail, but cannot grant mailbox access on its own.
 
 Windows encrypts the Gmail index, pending edits and Google refresh token locally. Short-lived access tokens stay in memory. The portable app uses `%LOCALAPPDATA%\MailAtlas`. Use **Settings** to change your PIN, open saved mail offline or erase local Gmail data.
 
