@@ -16,9 +16,14 @@ h2{font-size:26px;margin:36px 0 12px}h3{margin:0;font-size:18px}p,li,figcaption{
 .download{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:10px;background:#504bd2;color:white;padding:14px 20px;text-decoration:none;font-size:16px;font-weight:650;margin-top:6px}
 .download span{font:20px/1 "Segoe UI Symbol",sans-serif}
 .download:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.portable{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:18px 0 0}
-.portable a{font-weight:600}
-.note span{display:inline-block}
+#manage{margin-top:21px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:30px}
+#manage h2{font-size:22px;margin:0}
+#manage p{font-size:15px;line-height:1.5;margin:6px 0 11px}
+#manage .note{font-size:13px;margin:7px 0 0}
+.store{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:650;text-decoration:none;border:1px solid var(--accent);border-radius:10px;padding:9px 15px}
+.store:hover{background:var(--wash);text-decoration:none}
+#lite-exe{scroll-margin-top:120px}
+#folders #lite-exe{font-size:14px;border-top:1px solid var(--line);padding-top:14px}
 .download:hover{background:#403bb3;text-decoration:none}.note,figcaption{font-size:13px;margin:9px 0 0}
 figure{margin:0;min-width:0}.preview{display:block;width:100%;height:auto;border-radius:15px;border:1px solid var(--line)}.player{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#101620;border:0;border-radius:15px;overflow:hidden}
 .player img{display:block;width:100%;height:100%;object-fit:cover}
@@ -55,4 +60,4 @@ li{margin:12px 0}li::marker{color:var(--accent);font-weight:bold}code{overflow-w
 #folders .compare p{font-size:13px;margin-bottom:0}
 @media(max-width:850px){header,.three,.choices,#folders,#reading{grid-template-columns:1fr;gap:20px}header{padding:26px 0}nav,footer{gap:14px;font-size:13px}.safety,article,section{padding:18px}}
 @media(max-width:550px){nav a:first-child{width:100%}.download{width:100%;padding:13px 10px;gap:8px;font-size:15px}h2{font-size:23px}}
-@media(max-width:440px){.portable span{flex-basis:100%}}
+@media(max-width:550px){.store{width:100%;padding:11px 7px;font-size:14px}}

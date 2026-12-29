@@ -1,15 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkimMail Lite and SkimMail for Windows | Organize Gmail</title><meta name="description" content="Organize Gmail in bulk with SkimMail Lite for Windows. Preview SkimMail, the full version in development with reading, replies and attachment previews."><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=201"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkimMail for Windows | Read and organize Gmail</title><meta name="description" content="Download SkimMail for Windows to organize, read and reply to Gmail. Choose SkimMail Lite for mailbox management only. Both editions are free."><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=202"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
 
-<body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#folders">Mailbox map</a><a href="#reading">Full version</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
+<body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#reading">Full version</a><a href="#folders">SkimMail Lite</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
 <main><header>
-<div id="manage"><small>Mailbox management · Free for Windows x64</small>
-<h1>SkimMail <span>Lite</span></h1>
-<p>See which senders take up the most space. Right-click a group to add a label, archive it or move it to Trash. Keep reading and sending mail in Gmail.</p>
-<a class="download" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Get Lite from the Microsoft Store <span aria-hidden="true">↗</span></a>
-<p class="note">The Store and Start menu still list Lite as <strong>SkimMail</strong>.</p>
-<p class="portable"><a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe">Download EXE</a> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail-Windows-x64.zip">ZIP with guide</a></p>
-<p class="note">Both files are unsigned previews. <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Release notes</a></span></p>
-<p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the sample inbox offline</a>.</p></div>
+<div id="full"><small>Public preview · Free for Windows x64</small>
+<h1>Skim<span>Mail</span></h1>
+<p>See who fills your inbox. Organize messages in groups, then open an email and reply right in SkimMail.</p>
+<a class="download" href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe">Download SkimMail.exe <span aria-hidden="true">↓</span></a>
+<p class="note">Full version · Unsigned EXE · <a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.1.0">Release notes</a></p>
+<div id="manage">
+<h2>SkimMail Lite</h2>
+<p>Just organizing? Keep reading and sending mail in Gmail.</p>
+<a class="store" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Get Lite from the Microsoft Store <span aria-hidden="true">↗</span></a>
+<p class="note">The Store lists Lite as SkimMail. <a href="#lite-exe">Get the Lite EXE</a></p>
+</div>
+<p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the mailbox map offline</a>.</p></div>
 <figure id="video">
 <a class="player" href="https://youtu.be/17uejyF5HNM" aria-label="Play the SkimMail privacy video on YouTube">
 <img src="privacy-poster.jpg" alt="" width="1920" height="1080"><span>▶ &nbsp; Play video</span></a>
@@ -32,45 +36,14 @@ poster.addEventListener('click', event => {
 </script>
 <details><summary>Read the video transcript</summary><p>Ever wonder who's filling up your inbox? With SkimMail, you can see it at a glance. Your mailbox index stays on your PC. SkimMail syncs directly with Google, and you decide what changes. That index is encrypted. Your PIN protects it, along with any pending edits. Enter the wrong PIN three times in a row, and both are erased. The same goes for seven days without unlocking SkimMail. Your emails? They're still in Gmail. Just sign in, choose a new PIN, and scan again. Only your pending edits are lost. Try SkimMail for Windows. Explore the sample inbox offline.</p></details>
 </figure></header>
-<section id="folders" aria-labelledby="folders-title">
-<div class="feature-copy">
-<small>SkimMail Lite · Available now</small>
-<h2 id="folders-title">Which emails take up the most space?</h2>
-<p>Switch the sample map from <strong>Messages</strong> to <strong>Storage</strong>. Social has the most messages, but Other takes up more than half the space.</p>
-<p>SkimMail Lite builds the map from message headers, labels and size estimates. Click a group to filter the list or right-click to organize it. Lite has no reader or composer.</p>
-<p>The <a href="#manage">portable version of Lite</a> can also show Google storage totals above the map. The Store version updates separately.</p>
-<p><a href="#quota">Connect Google storage</a> or explore with local estimates. Drag the dividers to resize the panels. Press <kbd>Ctrl+B</kbd> to collapse folders to icons.</p>
-</div>
-<figure>
-<fieldset class="compare">
-<legend>Simulated mailbox · 37,281 messages</legend>
-<input type="radio" id="counts" name="metric" checked><label for="counts">Messages</label>
-<input type="radio" id="sizes" name="metric"><label for="sizes">Storage</label>
-<div class="count-shot">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="mailbox-dark.png">
-<img class="preview" loading="lazy" src="mailbox-preview.png" width="1380" height="849" alt="Messages view. Social is the largest group with 10,600 messages.">
-</picture>
-<p>Full size · <a href="mailbox-preview.png">Light</a> · <a href="mailbox-dark.png">Dark</a></p>
-</div>
-<div class="size-shot">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="mailbox-storage-dark.png">
-<img class="preview" loading="lazy" src="mailbox-storage.png" width="1380" height="849" alt="Storage view. Other takes up 5.1 GiB, or 51.9 percent of the sample mailbox.">
-</picture>
-<p>Full size · <a href="mailbox-storage.png">Light</a> · <a href="mailbox-storage-dark.png">Dark</a></p>
-</div>
-</fieldset>
-</figure>
-</section>
 <section id="reading" aria-labelledby="reading-title">
 <div class="feature-copy">
-<small>Full version · In development</small>
-<h2 id="reading-title">SkimMail</h2>
+<small>Full version · Public preview</small>
+<h2 id="reading-title">From the map to a message</h2>
 <p>SkimMail includes everything in Lite and lets you read messages, preview attachments and send mail. Find your travel emails on the map, open an itinerary and reply in the same window.</p>
 <p>Pull the storage bar down for <strong>Reading mode</strong> and up for <strong>Manage mode</strong>. Your selection and filters stay in place.</p>
 <p>Click the arrows or press <kbd>Ctrl+H</kbd> to switch. Use <kbd>Space</kbd> for a quick look or <kbd>Ctrl+M</kbd> to see the map while reading.</p>
-<p class="availability"><strong>Local testing only.</strong> SkimMail 2.0.1.0 is not available for download yet. To organize your inbox today, <a href="#manage">get SkimMail Lite</a>.</p>
+<p class="availability"><strong>SkimMail 2.0.1.0</strong> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe">Download the full EXE</a><br>One file for Windows x64. <a href="#setup">See setup instructions</a></p>
 </div>
 <figure>
 <fieldset class="compare">
@@ -99,31 +72,66 @@ poster.addEventListener('click', event => {
 <div><h3>Review before sending</h3><p>Compose, reply or forward in plain text. <strong>Review send</strong> shows the recipients and message. <strong>Send now</strong> sends immediately. The 30-second Undo period applies only to mailbox edits.</p></div>
 </div>
 </section>
+<section id="folders" aria-labelledby="folders-title">
+<div class="feature-copy">
+<small>SkimMail Lite · Available now</small>
+<h2 id="folders-title">Which emails take up the most space?</h2>
+<p>Switch the sample map from <strong>Messages</strong> to <strong>Storage</strong>. Social has the most messages, but Other takes up more than half the space.</p>
+<p>SkimMail Lite builds the map from message headers, labels and size estimates. Click a group to filter the list or right-click to organize it. Lite has no reader or composer.</p>
+<p>The portable version of Lite can also show Google storage totals above the map. The Store version updates separately.</p>
+<p><a href="#quota">Connect Google storage</a> or explore with local estimates. Drag the dividers to resize the panels. Press <kbd>Ctrl+B</kbd> to collapse folders to icons.</p>
+<p id="lite-exe"><a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe"><strong>Download Lite EXE</strong></a> · Unsigned · <a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Lite release notes</a></p>
+</div>
+<figure>
+<fieldset class="compare">
+<legend>Simulated mailbox · 37,281 messages</legend>
+<input type="radio" id="counts" name="metric" checked><label for="counts">Messages</label>
+<input type="radio" id="sizes" name="metric"><label for="sizes">Storage</label>
+<div class="count-shot">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="mailbox-dark.png">
+<img class="preview" loading="lazy" src="mailbox-preview.png" width="1380" height="849" alt="Messages view. Social is the largest group with 10,600 messages.">
+</picture>
+<p>Full size · <a href="mailbox-preview.png">Light</a> · <a href="mailbox-dark.png">Dark</a></p>
+</div>
+<div class="size-shot">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="mailbox-storage-dark.png">
+<img class="preview" loading="lazy" src="mailbox-storage.png" width="1380" height="849" alt="Storage view. Other takes up 5.1 GiB, or 51.9 percent of the sample mailbox.">
+</picture>
+<p>Full size · <a href="mailbox-storage.png">Light</a> · <a href="mailbox-storage-dark.png">Dark</a></p>
+</div>
+</fieldset>
+</figure>
+</section>
 <div class="safety"><h2>How both editions protect your mail</h2>
 <div class="three"><div><h3>Encrypted on this PC</h3><p>Windows encrypts your Gmail index, pending edits and saved Google refresh token. After Google sign-in, protect your cache with a 4-digit or 6-digit SkimMail PIN and optionally enable Windows Hello.</p></div>
 <div><h3>3 incorrect PINs</h3><p>Three consecutive wrong app PINs erase the local cache and pending edits and sign you out. A successful unlock resets the count.</p></div>
 <div><h3>7 days without unlocking</h3><p>Windows schedules cleanup even when the app is closed. If the PC is unavailable, cleanup waits until Windows can run the task.</p></div></div>
 <p class="rule"><strong>Local cleanup leaves Gmail, original archives and copies you saved yourself untouched.</strong> After five idle minutes, the connected dashboard hides in the tray. Use Lock &amp; exit to end the session.</p></div>
-<h2 id="setup">Get started with SkimMail Lite</h2>
-<p>Install SkimMail Lite from the <a href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Microsoft Store</a>. Search for <strong>SkimMail</strong> in the Windows Start menu. The current app and Google sign-in screen use that name.</p>
-<p><strong>Upgrading from an older version?</strong> Right-click its tray icon and choose <strong>Exit SkimMail</strong> before opening the new version. Closing the window keeps the app running.</p>
-<p><strong>Switching between the Store and portable versions?</strong> Each keeps its own local cache, PIN and pending edits. Review pending edits in the old app, then right-click its tray icon and choose <strong>Exit SkimMail</strong>. Sign in again and set up a PIN in the new app.</p>
-<details><summary>Run the portable EXE or ZIP instead</summary><p>The portable app requires .NET Framework 4.8. If you chose the ZIP, use <strong>Extract All</strong> first. <a href="#verify">Check the file’s SHA-256 hash</a>, then open <strong>SkimMail.exe</strong>. Windows may warn about the unsigned publisher. Only run a download you trust.</p></details>
+<h2 id="setup">Get started on Windows</h2>
+<p><strong>Already running SkimMail or Lite?</strong> Finish drafts, review pending changes and choose <strong>Lock &amp; exit</strong> or <strong>Exit SkimMail</strong> in the tray. Closing the window can leave it running. Only one edition can run at a time.</p>
+<ol>
+<li><strong>Choose an edition.</strong> For reading and sending, <a href="#full">download the full EXE</a>. For management only, <a href="#manage">get Lite from the Microsoft Store</a> and open <strong>SkimMail</strong> from Start, or use the <a href="#lite-exe">Lite EXE</a>.</li>
+<li><strong>For an EXE download</strong>, save the single file in its own folder. Both editions use the filename <strong>SkimMail.exe</strong>. Compare its <a href="#verify">SHA-256 checksum</a> before opening. The EXEs require .NET Framework 4.8 and are unsigned. Windows may warn about the publisher. Only run software you trust.</li>
+<li><strong>Open SkimMail.exe.</strong> The full preview shows <strong>2.0.1.0</strong> in the title bar. Google sign-in uses the name SkimMail for both editions. No developer setup is needed.</li>
+</ol>
+<p>The portable editions share a local mailbox cache and PIN. The Store app keeps a separate cache and may ask you to sign in again and set up a PIN. When switching to the full version, unlock and sync to check for changes before editing.</p>
 <div class="choices">
-<article><h3>Sign in with Google first</h3><p><strong>Include Gmail edits at sign-in</strong> starts checked. Clear it to scan metadata only. Choose <strong>Sign in with Google</strong>. If you previously granted metadata access only, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
-<article><h3>Try it without signing in</h3><p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. Edits are simulated in memory and leave the file unchanged.</p></article>
+<article><h3>Sign in with Google first</h3><p>SkimMail starts with <strong>Include reading, sending and Gmail edits</strong> checked. Lite calls this <strong>Include Gmail edits at sign-in</strong>. Clear it to scan metadata only. Choose <strong>Sign in with Google</strong>. If you previously granted metadata access only, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
+<article><h3>Try it without signing in</h3><p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. MBOX supports management only. Edits are simulated in memory and leave the file unchanged.</p></article>
 </div>
 <p><strong>Returning?</strong> Choose <strong>Unlock and sync</strong> with your PIN or Windows Hello. You may need to sign in once after upgrading or if Google access expires. Your existing PIN still works. Change it in Settings.</p>
-<h2 id="quota">Connect Google storage in SkimMail Lite (EXE or ZIP)</h2>
+<h2 id="quota">Connect Google storage in either portable edition</h2>
 <p>On first sign-in, select <strong>Show Google storage at sign-in</strong>. It’s optional and off by default. If you’ve already signed in, turn on Sync, click the storage figures at the top and choose <strong>Connect Google storage</strong>. Use the same Google account in your browser.</p>
-<p>Google asks for permission to use SkimMail’s app data folder in Drive. SkimMail Lite requests only storage figures, holds them in memory and never lists, reads or writes your Drive files. The header refreshes about every five minutes during sync. Choose <strong>Sync now</strong> to refresh sooner.</p>
+<p>Google asks for permission to use SkimMail’s app data folder in Drive. Each edition requests only storage figures, holds them in memory and never lists, reads or writes your Drive files. The header refreshes about every five minutes during sync. Choose <strong>Sync now</strong> to refresh sooner.</p>
 <details><summary>Why can the map and Google storage totals differ?</summary>
 <p>Google reports your account limit and combined usage. Available space takes all services into account. If Google omits the Gmail breakdown, Gmail shows a dash and <strong>All used</strong> shows combined usage.</p>
 <p>The map estimates sizes for the messages loaded on this PC that match your filters. <strong>Indexed est.</strong> means the header is using a local estimate. When you open an MBOX file, the bar compares the selection with the whole archive.</p></details>
 <h2>Explore while Gmail loads</h2>
-<p>Browse the first batches while the scan continues. With <strong>Sync on</strong>, SkimMail Lite checks for changes about once a minute. Use <strong>Sync now</strong> to check sooner. Large mailboxes can take time. An encrypted checkpoint lets you resume later.</p>
+<p>Browse the first batches while the scan continues. With <strong>Sync on</strong>, the app checks for changes about once a minute. Use <strong>Sync now</strong> to check sooner. Large mailboxes can take time. An encrypted checkpoint lets you resume later.</p>
 <p>Closing a connected dashboard hides it in the Windows tray. Sync and automatic edits can continue. Double-click the tray icon to unlock, or right-click and choose <strong>Exit SkimMail</strong> to quit.</p>
-<p>Choose <a href="welcome.png">light</a> or <a href="welcome-dark.png">dark</a> mode and your preferred font on the welcome screen. SkimMail Lite remembers your choices.</p>
+<p>Choose <a href="welcome.png">light</a> or <a href="welcome-dark.png">dark</a> mode and your preferred font on the welcome screen. The app remembers your choices.</p>
 <h2>Work with Gmail labels</h2>
 <p>Expand nested folders or choose <strong>Label</strong> on the map. A message with both Travel and Work appears in both folders and counts once in the <strong>Travel + Work</strong> tile.</p>
 <div class="choices">
@@ -144,8 +152,9 @@ poster.addEventListener('click', event => {
 <h2>When is my data removed?</h2>
 <p>Three consecutive incorrect SkimMail PINs or seven days without a successful unlock trigger removal of the local Gmail index, saved refresh token, PIN record and pending edits. Background sync never extends this deadline. Windows schedules cleanup even when the app is closed. A sleeping, powered-off or signed-out PC can delay cleanup until Windows can run the task.</p>
 <p>Use Settings to erase the cache sooner. Gmail messages, original archives and backups stay intact. See the <a href="privacy.html">privacy policy</a> for details on storage and revoking access.</p>
-<details><summary>Verify a portable EXE or ZIP download</summary><p id="verify">These checksums are for the <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">SkimMail Lite 1.0.14.0 release</a>. In PowerShell, run <code>Get-FileHash .&#92;SkimMail.exe</code> or <code>Get-FileHash .&#92;SkimMail-Windows-x64.zip</code> from your download folder. Compare the SHA-256 result below.</p>
-<p>SkimMail.exe<br><code>0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44</code></p>
-<p>SkimMail-Windows-x64.zip<br><code>5FFEEC415BD035CD3DB96908B8B570B8477301D0C4A3675820B05F4301D58B01</code></p></details>
+<details><summary>Verify your SkimMail.exe download</summary>
+<p id="verify">In PowerShell, open the download folder and run <code>Get-FileHash .&#92;SkimMail.exe</code>. Match the SHA-256 result to the edition you chose. Both portable downloads have the same filename.</p>
+<p><strong>SkimMail 2.0.1.0 · Full version</strong><br><code>565AD551F9B9C8EEC9637C5B72E79C5062B897A646901B1E2596291A605ECB48</code></p>
+<p><strong>SkimMail Lite 1.0.14.0 · Management only</strong><br><code>0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44</code></p></details>
 </main>
 <footer>SkimMail for Windows <a href="terms.html">Terms of service</a> <a href="mailto:nk4556@gmail.com">Contact support</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub guide</a></footer></body></html>
