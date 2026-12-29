@@ -1,13 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mailbox explorer for Windows | SkimMail</title><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=14"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkimMail for Windows | Explore and organize Gmail</title><meta name="description" content="See which senders use the most space, organize Gmail in groups and try a sample inbox offline. Preview the new Reading mode in development for SkimMail 2.0."><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=201"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
 
-<body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#folders">What’s new</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
+<body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#reading">SkimMail 2.0</a><a href="#folders">Mailbox map</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
 <main><header>
 <div><small>Free · Windows x64 · Public preview</small>
 <h1>Your mailbox,<br><span>at a glance.</span></h1>
 <p>Find the senders filling your inbox. Compare message counts and storage, then organize a whole group with a right-click.</p>
 <a class="download" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Get it from the Microsoft Store <span aria-hidden="true">↗</span></a>
 <p class="portable"><span>Portable preview 1.0.14.0</span> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe">SkimMail.exe</a> <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail-Windows-x64.zip">ZIP with guide</a></p>
-<p class="note">For the new Google storage dashboard, use the portable preview. Both files are unsigned. The Store updates separately.<br> <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Release notes</a></span></p>
+<p class="note">The portable preview includes Google storage totals. Both files are unsigned. The Store updates separately.<br> <span><a href="#verify">Checksums</a> · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Release notes</a></span></p>
 <p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the sample inbox offline</a>.</p></div>
 <figure id="video">
 <a class="player" href="https://youtu.be/17uejyF5HNM" aria-label="Play the SkimMail privacy video on YouTube">
@@ -31,6 +31,41 @@ poster.addEventListener('click', event => {
 </script>
 <details><summary>Read the video transcript</summary><p>Ever wonder who's filling up your inbox? With SkimMail, you can see it at a glance. Your mailbox index stays on your PC. SkimMail syncs directly with Google, and you decide what changes. That index is encrypted. Your PIN protects it, along with any pending edits. Enter the wrong PIN three times in a row, and both are erased. The same goes for seven days without unlocking SkimMail. Your emails? They're still in Gmail. Just sign in, choose a new PIN, and scan again. Only your pending edits are lost. Try SkimMail for Windows. Explore the sample inbox offline.</p></details>
 </figure></header>
+<section id="reading" aria-labelledby="reading-title">
+<div class="feature-copy">
+<small>SkimMail 2.0.1.0 · In development</small>
+<h2 id="reading-title">From the map to a message</h2>
+<p>Find a group of travel emails, then open the itinerary you want to keep. In SkimMail 2.0, pull the storage bar down for <strong>Reading mode</strong> and up for <strong>Manage mode</strong>. Your selection and filters stay in place.</p>
+<p>Click the arrows or press <kbd>Ctrl+H</kbd> to switch. Use <kbd>Space</kbd> for a quick look or <kbd>Ctrl+M</kbd> to see the map while reading.</p>
+<p class="availability"><strong>Local testing only.</strong> The Store and portable downloads above still use the 1.x mailbox explorer. Open Gmail to read and send mail with those versions.</p>
+</div>
+<figure>
+<fieldset class="compare">
+<legend>Explore the 2.0 design with a fictional mailbox</legend>
+<input type="radio" id="read-mode" name="mode" checked><label for="read-mode">Reading mode</label>
+<input type="radio" id="manage-mode" name="mode"><label for="manage-mode">Manage mode</label>
+<div class="reading-shot">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="v2-read-dark.png">
+<img class="preview" loading="lazy" src="v2-read-light.png" width="1380" height="849" alt="Reading mode shows a flight itinerary beside the message list. The airline logo is visible and an external image is hidden.">
+</picture>
+<p>Full size · <a href="v2-read-light.png" aria-label="Reading mode in light theme, full size">Light</a> · <a href="v2-read-dark.png" aria-label="Reading mode in dark theme, full size">Dark</a></p>
+</div>
+<div class="manage-shot">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="v2-manage-dark.png">
+<img class="preview" loading="lazy" src="v2-manage-light.png" width="1380" height="849" alt="Manage mode shows the same itinerary selected under a treemap of 37,281 fictional messages, with the storage bar at the top.">
+</picture>
+<p>Full size · <a href="v2-manage-light.png" aria-label="Manage mode in light theme, full size">Light</a> · <a href="v2-manage-dark.png" aria-label="Manage mode in dark theme, full size">Dark</a></p>
+</div>
+</fieldset>
+</figure>
+<div class="reader-notes three">
+<div><h3>Read at your own pace</h3><p>Open one Gmail message without marking it read. Double-click to expand it or resize the pane. Choose <strong>Mark read</strong> or <strong>Mark unread</strong> for one message or a whole group.</p></div>
+<div><h3>Choose which images load</h3><p>Embedded images can appear automatically. <strong>Show images</strong> contacts external hosts for this message only. Preview PDFs, pictures and text files before saving a copy. <a href="privacy.html#reader">How 2.0 handles content</a></p></div>
+<div><h3>Review before sending</h3><p>Compose, reply or forward in plain text. <strong>Review send</strong> shows the recipients and message. <strong>Send now</strong> sends immediately. The 30-second Undo period applies only to mailbox edits.</p></div>
+</div>
+</section>
 <section id="folders" aria-labelledby="folders-title">
 <div class="feature-copy">
 <small>Portable preview · 1.0.14.0</small>
@@ -47,14 +82,14 @@ poster.addEventListener('click', event => {
 <div class="count-shot">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="mailbox-dark.png">
-<img class="preview" loading="lazy" src="mailbox-preview.png" width="1380" height="850" alt="Messages view. Social is the largest group with 10,600 messages.">
+<img class="preview" loading="lazy" src="mailbox-preview.png" width="1380" height="849" alt="Messages view. Social is the largest group with 10,600 messages.">
 </picture>
 <p>Full size · <a href="mailbox-preview.png">Light</a> · <a href="mailbox-dark.png">Dark</a></p>
 </div>
 <div class="size-shot">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="mailbox-storage-dark.png">
-<img class="preview" loading="lazy" src="mailbox-storage.png" width="1380" height="850" alt="Storage view. Other takes up 5.1 GiB, or 51.9 percent of the sample mailbox.">
+<img class="preview" loading="lazy" src="mailbox-storage.png" width="1380" height="849" alt="Storage view. Other takes up 5.1 GiB, or 51.9 percent of the sample mailbox.">
 </picture>
 <p>Full size · <a href="mailbox-storage.png">Light</a> · <a href="mailbox-storage-dark.png">Dark</a></p>
 </div>
@@ -65,14 +100,14 @@ poster.addEventListener('click', event => {
 <div class="three"><div><h3>Encrypted on this PC</h3><p>Windows encrypts your Gmail index, pending edits and saved Google refresh token. After Google sign-in, protect your cache with a 4-digit or 6-digit SkimMail PIN and optionally enable Windows Hello.</p></div>
 <div><h3>3 incorrect PINs</h3><p>Three consecutive wrong app PINs erase the local cache and pending edits and sign you out. A successful unlock resets the count.</p></div>
 <div><h3>7 days without unlocking</h3><p>Windows schedules cleanup even when the app is closed. If the PC is unavailable, cleanup waits until Windows can run the task.</p></div></div>
-<p class="rule"><strong>Local cleanup leaves Gmail and original archives untouched.</strong> After five idle minutes, the connected dashboard hides in the tray. Use Lock &amp; exit to end the session.</p></div>
-<h2 id="setup">Get started on Windows</h2>
+<p class="rule"><strong>Local cleanup leaves Gmail, original archives and copies you saved yourself untouched.</strong> After five idle minutes, the connected dashboard hides in the tray. Use Lock &amp; exit to end the session.</p></div>
+<h2 id="setup">Get started with the public Windows app</h2>
 <p>Install SkimMail for free from the <a href="https://apps.microsoft.com/detail/9N8VHPQH3C3W">Microsoft Store</a>, then open it from the Windows Start menu.</p>
 <p><strong>Upgrading from an older version?</strong> Right-click its tray icon and choose <strong>Exit SkimMail</strong> before opening 1.0.14.0. Closing the window keeps the app running.</p>
 <p><strong>Switching between the Store and portable versions?</strong> Each keeps its own local cache, PIN and pending edits. Review pending edits in the old app, then right-click its tray icon and choose <strong>Exit SkimMail</strong>. Sign in again and set up a PIN in the new app.</p>
 <details><summary>Run the portable EXE or ZIP instead</summary><p>The portable app requires .NET Framework 4.8. If you chose the ZIP, use <strong>Extract All</strong> first. <a href="#verify">Check the file’s SHA-256 hash</a>, then open <strong>SkimMail.exe</strong>. Windows may warn about the unsigned publisher. Only run a download you trust.</p></details>
 <div class="choices">
-<article><h3>Sign in with Google first</h3><p><strong>Include Gmail edits at sign-in</strong> starts checked. Clear it for read-only access. Choose <strong>Sign in with Google</strong>. If you previously granted read-only access, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
+<article><h3>Sign in with Google first</h3><p><strong>Include Gmail edits at sign-in</strong> starts checked. Clear it to scan metadata only. Choose <strong>Sign in with Google</strong>. If you previously granted metadata access only, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
 <article><h3>Try it without signing in</h3><p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. Edits are simulated in memory and leave the file unchanged.</p></article>
 </div>
 <p><strong>Returning?</strong> Choose <strong>Unlock and sync</strong> with your PIN or Windows Hello. You may need to sign in once after upgrading or if Google access expires. Your existing PIN still works. Change it in Settings.</p>
@@ -95,14 +130,14 @@ poster.addEventListener('click', event => {
 <p>Label deletion requires confirmation. Use <strong>Undo</strong> or <strong>Cancel queued</strong> within 30 seconds to stop a folder change. Once applied, deleting a label is permanent. The offline MBOX view uses simulated folders.</p>
 <h2>Organize mail in groups</h2>
 <ol>
-<li><strong>Find a group.</strong> Compare message counts and estimated storage. Group by sender, domain, message type, year or Gmail label. Click a block to narrow the list or use search. To check message bodies or attachments before acting, open Gmail.</li>
+<li><strong>Find a group.</strong> Compare message counts and estimated storage. Group by sender, domain, message type, year or Gmail label. Click a block to narrow the list or use search. In the public versions, open Gmail to check message contents and attachments.</li>
 <li><strong>Stage your changes.</strong> Right-click a block to star, unstar, label, move, archive or delete only the matching messages loaded so far. Delete moves mail to Trash when applied.</li>
 <li><strong>Choose when to sync.</strong> Sync starts on. Green means on and red means off. The border turns green when Gmail editing is on and yellow when it is paused or unavailable. When both are on, new actions can apply automatically after 30 seconds even in the tray. Another action restarts the timer. Choose <strong>Undo</strong> for the last action or <strong>Cancel queued</strong> for the current batch. Trash requires separate confirmation. Edits in an unlocked session do not prompt for a PIN or open Google sign-in.</li>
 </ol>
-<section><h2>Want to review every change?</h2><p>Turn <strong>Sync off</strong> before editing. This pauses new checks and automatic sends. Requests in progress can finish. Earlier pending edits stay in <strong>Review</strong> when sync resumes. Manual Apply covers the entire queue across filters. Discard unwanted changes first.</p><p>Try a single noncritical message. Undo only works before sending. If a batch stops, check Gmail before retrying.</p></section>
+<section><h2>Want to review every change?</h2><p>Turn <strong>Sync off</strong> before editing. This pauses new checks and automatic mailbox edits. Requests in progress can finish. Earlier pending edits stay in <strong>Review</strong> when sync resumes. Manual Apply covers the entire queue across filters. Discard unwanted changes first.</p><p>Try a single noncritical message. Undo only works before Gmail applies the edit. If a batch stops, check Gmail before retrying.</p></section>
 <h2>What stays on your computer?</h2>
-<p>The Gmail scan reads your account address, sender, subject, dates, labels, mailing list ID, message and history IDs and estimated sizes. It skips bodies and attachments. Gmail management permission also allows reading and sending mail. SkimMail uses it to apply your changes and has no send feature.</p>
-<p>The Google refresh token is encrypted with your local index and pending edits. Access tokens stay in memory. Your session key stays in memory while the dashboard is hidden. Use <strong>Lock &amp; exit</strong> to end the session. Choose <strong>Log out</strong> to forget the saved sign-in and lock the cache while keeping pending changes. The app connects directly to Google and has no analytics or separate mailbox server.</p>
+<p>The Gmail scan reads your account address, sender, subject, dates, labels, mailing list ID, message and history IDs and estimated sizes. The scan skips bodies and attachments. Google’s edit permission also allows reading and sending mail. The public 1.x builds use it for mailbox management. The <a href="#reading">2.0 test build</a> also uses it to open selected messages and send mail you confirm.</p>
+<p>The Google refresh token is encrypted with your local index and pending edits. Access tokens stay in memory. Your session key stays in memory while the dashboard is hidden. Use <strong>Lock &amp; exit</strong> to end the session. Choose <strong>Log out</strong> to forget the saved sign-in and lock the cache while keeping pending changes. SkimMail connects directly to Google for mail and storage. There is no SkimMail mailbox server or analytics. In 2.0, choosing <strong>Show images</strong> also contacts external image hosts.</p>
 <h2>When is my data removed?</h2>
 <p>Three consecutive incorrect SkimMail PINs or seven days without a successful unlock trigger removal of the local Gmail index, saved refresh token, PIN record and pending edits. Background sync never extends this deadline. Windows schedules cleanup even when the app is closed. A sleeping, powered-off or signed-out PC can delay cleanup until Windows can run the task.</p>
 <p>Use Settings to erase the cache sooner. Gmail messages, original archives and backups stay intact. See the <a href="privacy.html">privacy policy</a> for details on storage and revoking access.</p>
