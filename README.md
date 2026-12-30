@@ -2,18 +2,23 @@
 
 Organize Gmail on a map. Find the senders taking up space, apply changes to a group or open a message and reply. Both editions are free for Windows x64.
 
-| Edition | What you can do | Download |
+| Edition | What you can do | Microsoft Store |
 | --- | --- | --- |
-| **SkimMail** · Full public preview | Organize mail, read messages, preview attachments, compose, reply and forward | **[Download SkimMail.exe](https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe)** · [Release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.1.0) |
-| **SkimMail Lite** · Management only | Organize messages in groups, manage labels and review edits. Read and send mail in Gmail. | **[Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W)** · [Lite EXE](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe) · [Lite release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0) |
+| **SkimMail Full** | Organize Gmail, read messages, preview attachments and send mail. | [![Get SkimMail Full from the Microsoft Store](microsoft-store.svg)](https://apps.microsoft.com/detail/9NFXCHN4TT8W) |
+| **SkimMail Lite** | Organize mail in groups. Keep reading and sending in Gmail. | [![Get SkimMail Lite from the Microsoft Store](microsoft-store.svg)](https://apps.microsoft.com/detail/9N8VHPQH3C3W) |
 
-The Store listing and Start menu currently call Lite **SkimMail**. For Reading mode, download the full EXE above. Each portable edition comes as a single unsigned **SkimMail.exe** and requires .NET Framework 4.8. Save each edition in its own folder. GitHub’s source archives contain website files.
+**Portable alternatives**
+
+- [SkimMail Full EXE · 2.0.1.0](https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe) · [Full release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.1.0)
+- [SkimMail Lite EXE · 1.0.14.0](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe) · [Lite release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0)
+
+Both portable downloads are unsigned and require .NET Framework 4.8. Save each **SkimMail.exe** in its own folder. The Store and portable editions can have different version numbers. GitHub’s source archives contain the website files.
 
 > **Google has not verified SkimMail or its Gmail permissions.** Google may warn you or block access. To explore without connecting an account, [download the practice inbox](https://nareshkr3-hash.github.io/SkimMail/SkimMail-sample.mbox) and choose **Open MBOX file**. Its 120 messages are fictional.
 
 [Website](https://nareshkr3-hash.github.io/SkimMail/) · [Meet SkimMail 2.0](https://nareshkr3-hash.github.io/SkimMail/#video) · [Watch on YouTube](https://youtu.be/3YIaqzb6AM0) · [Privacy](https://nareshkr3-hash.github.io/SkimMail/privacy.html) · [Terms](https://nareshkr3-hash.github.io/SkimMail/terms.html)
 
-## SkimMail · Full public preview
+## SkimMail Full · Public preview
 
 [Compare Manage and Reading modes](https://nareshkr3-hash.github.io/SkimMail/#reading) with a fictional mailbox. To use Reading mode, connect Gmail with reading, sending and edits enabled.
 
@@ -48,11 +53,11 @@ Compare the same simulated mailbox in [Messages](mailbox-preview.png) and [Stora
 ## Get started
 
 1. Finish any draft, review pending edits and exit any older copy using **Lock & exit** or **Exit SkimMail** in the tray. Closing the window can keep the app running. Only one edition can run at a time.
-2. For the full version, [download SkimMail.exe](https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe). For management only, install Lite from the [Microsoft Store](https://apps.microsoft.com/detail/9N8VHPQH3C3W) or choose the Lite EXE above.
+2. Install [SkimMail Full](https://apps.microsoft.com/detail/9NFXCHN4TT8W) or [SkimMail Lite](https://apps.microsoft.com/detail/9N8VHPQH3C3W) from the Microsoft Store and open it from Start. For a portable copy, use the EXE for your edition above.
 3. For a portable copy, verify the file against the checksum for your edition and open **SkimMail.exe**. Windows may warn about the unsigned publisher. Only run software you trust. The full version shows **2.0.1.0** in the title bar.
 4. Connect a Gmail account to read mail, or open an MBOX archive to explore the map offline. MBOX supports management only. Edits are simulated and the original archive stays unchanged.
 
-**Switching editions?** The two portable versions share a protected cache, PIN and pending edits. The Store app uses separate storage. When switching from the Store, you may need to sign in again and set up a new PIN. Check pending changes before editing.
+**Switching editions?** Each Store edition has its own local cache and PIN. The two portable versions share a protected cache, PIN and pending edits with each other. Review pending edits before switching. You may need to sign in again and set up a PIN.
 
 <details>
 <summary>Verify your EXE download</summary>
@@ -61,7 +66,7 @@ From your download folder, run `Get-FileHash .\SkimMail.exe` in PowerShell. Comp
 
 | Edition | SHA-256 for SkimMail.exe |
 | --- | --- |
-| SkimMail 2.0.1.0 | `565AD551F9B9C8EEC9637C5B72E79C5062B897A646901B1E2596291A605ECB48` |
+| SkimMail Full 2.0.1.0 | `565AD551F9B9C8EEC9637C5B72E79C5062B897A646901B1E2596291A605ECB48` |
 | SkimMail Lite 1.0.14.0 | `0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44` |
 
 </details>
@@ -72,7 +77,7 @@ From your download folder, run `Get-FileHash .\SkimMail.exe` in PowerShell. Comp
 2. After sign-in, create a **4- or 6-digit SkimMail PIN**. We recommend six random digits. Windows Hello is optional. Canceling setup stops the scan.
 3. On later visits, choose **Unlock and sync**. Use your PIN or Windows Hello. Editing an unlocked mailbox does not prompt for a PIN or open Google sign-in. Older versions without a saved grant, expired permissions and revoked access can require a new sign-in.
 
-## Show Google storage in either portable edition
+## Show Google storage in either edition
 
 **First sign-in** — Check **Show Google storage at sign-in** before opening the browser. It starts unchecked. You can skip it and still use Gmail.
 
