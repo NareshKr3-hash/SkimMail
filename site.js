@@ -154,5 +154,129 @@ function setupMap(map) {
   layout();
   new ResizeObserver(layout).observe(board);
 }
+
+// A page-only comparison. Switching the sample never selects a different download.
+function setupEditions(map) {
+  const stage = map.querySelector('#demo-stage');
+  const lite = map.querySelector('#lite-demo');
+  const reader = map.querySelector('#full-demo');
+  const bar = map.querySelector('.demo-bar');
+  const modes = map.querySelectorAll('[data-edition]');
+  const playback = map.querySelector('.play-demo');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let full = false;
+  let timer;
+  let remaining = 0;
+  let drag;
+  let moved = false;
+
+  function show(isFull) {
+    full = isFull;
+    map.classList.toggle('is-full', full);
+    lite.inert = full;
+    reader.inert = !full;
+    for (const mode of modes) {
+      mode.setAttribute('aria-pressed', String((mode.dataset.edition === 'full') === full));
+    }
+    bar.setAttribute('aria-label', full ? 'Show SkimMail Lite' : 'Show SkimMail Full');
+    bar.querySelector('.hint').textContent = full ? 'Pull up for Lite' : 'Pull down for Full';
+  }
+
+  // Play one round trip when the demo is in view. Any manual interaction takes over.
+  function stop(pause = false) {
+    observer.disconnect();
+    clearTimeout(timer);
+    timer = undefined;
+    if (!pause) remaining = 0;
+    playback.classList.remove('playing');
+    playback.querySelector('span').textContent = pause ? 'Resume demo' : 'Replay demo';
+  }
+
+  function play(automatic = false) {
+    observer.disconnect();
+    if (reduced.matches || document.hidden) return;
+    const resuming = remaining > 0;
+    if (!resuming) remaining = 2;
+    playback.classList.add('playing');
+    playback.querySelector('span').textContent = 'Pause demo';
+    function advance() {
+      show(!full);
+      remaining--;
+      if (remaining) timer = setTimeout(advance, full ? 6200 : 4200);
+      else stop();
+    }
+    if (automatic || resuming) timer = setTimeout(advance, resuming ? 2500 : 3400);
+    else advance();
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.intersectionRatio >= .55)) play(true);
+  }, {threshold: .55});
+
+  function motionPreference() {
+    playback.hidden = reduced.matches;
+    if (reduced.matches) stop();
+  }
+  motionPreference();
+  reduced.addEventListener('change', motionPreference);
+  if (!reduced.matches) observer.observe(stage);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && timer) stop(true);
+  });
+  playback.addEventListener('click', () => {
+    if (timer) stop(true);
+    else play();
+  });
+  for (const mode of modes) {
+    mode.addEventListener('click', () => {
+      stop();
+      show(mode.dataset.edition === 'full');
+    });
+  }
+  function manualControl() { stop(); }
+  stage.addEventListener('focusin', manualControl);
+  stage.addEventListener('pointerdown', manualControl);
+  stage.addEventListener('click', manualControl);
+  lite.addEventListener('pointermove', () => {
+    if (remaining) stop();
+  }, {passive: true});
+
+  // Use the rendered position so reversing a slide mid-animation stays smooth.
+  bar.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const distance = stage.clientHeight - bar.offsetHeight;
+    const offset = bar.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+    drag = {id: event.pointerId, y: event.clientY, offset, distance};
+    moved = false;
+    bar.setPointerCapture(event.pointerId);
+  });
+  bar.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = event.clientY - drag.y;
+    if (!moved && Math.abs(delta) < 5) return;
+    moved = true;
+    drag.progress = Math.max(0, Math.min(1, (drag.offset + delta) / drag.distance));
+    stage.classList.add('dragging');
+    stage.style.setProperty('--edge', (drag.progress * 100) + '%');
+  });
+  function release(event) {
+    if (drag?.id !== event.pointerId) return;
+    if (moved && event.type === 'pointerup') show(drag.progress >= .5);
+    drag = undefined;
+    stage.classList.remove('dragging');
+    stage.style.removeProperty('--edge');
+  }
+  bar.addEventListener('pointerup', release);
+  bar.addEventListener('lostpointercapture', release);
+  bar.addEventListener('pointercancel', release);
+  bar.addEventListener('click', event => {
+    if (!moved || !event.detail) show(!full);
+    moved = false;
+  });
+}
+
 const map = document.querySelector('.map');
-if (map) setupMap(map);
+if (map) {
+  setupMap(map);
+  setupEditions(map);
+}
