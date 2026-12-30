@@ -1,55 +1,144 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkimMail for Windows | Read and organize Gmail</title><meta name="description" content="Get SkimMail Full or SkimMail Lite for Windows from the Microsoft Store. Both are free. Portable EXEs are also available."><link rel="icon" type="image/png" sizes="256x256" href="skimmail.png"><link rel="stylesheet" href="style.css?v=205"><meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" /></head>
-
-<body><nav><a href="./"><img src="skimmail.png" width="40" height="40" alt="">SkimMail</a><a href="#reading">SkimMail Full</a><a href="#folders">SkimMail Lite</a><a href="#video">Video</a><a href="#setup">Get started</a><a href="privacy.html">Privacy</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub</a></nav>
-<main><header>
-<div class="downloads"><small>Two free editions for Windows x64</small>
-<h1>Skim<span>Mail</span></h1>
-<p>Find the senders filling your inbox and organize entire groups of messages at once.</p>
-<div id="full" class="edition">
-<div><h2>SkimMail Full</h2><p>Organize Gmail, read messages, preview attachments and send mail.</p></div>
-<a class="store" href="https://apps.microsoft.com/detail/9NFXCHN4TT8W"><img src="microsoft-store.svg" width="161" height="44" alt="Get SkimMail Full from the Microsoft Store"></a>
-<p class="portable"><a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe">Download Full EXE</a> · 2.0.1.0 · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.1.0" aria-label="SkimMail Full EXE release notes">Release notes</a></p>
-</div>
-<div id="manage" class="edition">
-<div><h2>SkimMail Lite</h2><p>Organize mail in groups. Keep reading and sending in Gmail.</p></div>
-<a class="store" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W"><img src="microsoft-store.svg" width="161" height="44" alt="Get SkimMail Lite from the Microsoft Store"></a>
-<p class="portable"><a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe">Download Lite EXE</a> · 1.0.14.0 · <a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0" aria-label="SkimMail Lite EXE release notes">Release notes</a></p>
-</div>
-<p class="note">Both portable EXEs are unsigned. <a href="#verify">Check your download</a></p>
-<p class="notice"><strong>Google hasn’t verified SkimMail or its Gmail permissions.</strong> Google may warn you or block sign-in. You can <a href="#setup">try the mailbox map offline</a>.</p></div>
-<figure id="video">
-<a class="player" href="https://youtu.be/3YIaqzb6AM0" aria-label="Play Meet SkimMail 2.0">
-<img src="v2-read-dark.png" alt="" width="1380" height="849" fetchpriority="high">
-<span><i aria-hidden="true">▶</i> Play tour</span></a>
-<figcaption><strong>Meet SkimMail 2.0</strong> · <a href="https://youtu.be/3YIaqzb6AM0">Watch on YouTube</a><br>YouTube loads only when you choose Play.</figcaption>
-<script>
-const poster = document.querySelector('#video .player');
-poster.addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const player = document.createElement('iframe');
-  player.title = 'Meet SkimMail 2.0';
-  player.className = 'player';
-  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  player.allowFullscreen = true;
-  player.referrerPolicy = 'strict-origin-when-cross-origin';
-  player.src = 'https://www.youtube-nocookie.com/embed/3YIaqzb6AM0?autoplay=1&playsinline=1';
-  poster.replaceWith(player);
-  player.focus();
-});
-</script>
-<details id="mail-privacy"><summary>How SkimMail protects your mail</summary>
-<p>SkimMail connects directly to Google and encrypts your mailbox index, pending edits and saved sign-in token on this PC. Three incorrect PIN attempts or seven days without unlocking clear this local data. Your messages stay in Gmail.</p>
-<p>Reading mode fetches the message you open. External images stay blocked until you choose to load them. <a href="privacy.html#reader">Read how message content is handled</a>.</p></details>
-</figure></header>
-<section id="reading" aria-labelledby="reading-title">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SkimMail for Windows | Read and organize Gmail</title>
+  <meta name="description" content="Map your inbox and organize Gmail in bulk. Download SkimMail Full or Lite for free on the Microsoft Store, or choose a portable EXE.">
+  <meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" />
+  <link rel="icon" type="image/png" sizes="256x256" href="skimmail.png">
+  <link rel="stylesheet" href="style.css?v=206">
+  <script defer src="site.js?v=206"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap top" aria-label="Main">
+  <a class="brand" href="./"><img src="skimmail.png" width="39" height="39" alt="">SkimMail</a>
+  <div class="links" id="links">
+    <a href="#downloads">Downloads</a>
+    <a href="#reading">Features</a>
+    <a href="#setup">Get started</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <div class="tools">
+    <a class="github" href="https://github.com/NareshKr3-hash/SkimMail">GitHub <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="theme" type="button" aria-label="Switch color theme" hidden><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9.2 9.2 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></svg></button>
+    <button class="menu" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="links" hidden><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</nav>
+<main id="main">
+<header class="hero wrap">
+  <div class="intro">
+    <p class="platform"><svg class="icon windows" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 2h9.3v9.3H2zm10.7 0H22v9.3h-9.3zM2 12.7h9.3V22H2zm10.7 0H22V22h-9.3z"/></svg> Free for Windows x64</p>
+    <h1>Your Gmail,<br><span>at a glance.</span></h1>
+    <p class="lead">See what fills your inbox. Free up space, organize messages in bulk, and read and reply without leaving SkimMail.</p>
+    <div class="actions">
+      <a class="primary" href="https://apps.microsoft.com/detail/9NFXCHN4TT8W" aria-label="Download from Microsoft Store — SkimMail Full"><svg class="icon microsoft" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><g stroke="none"><path d="M1 1h10.5v10.5H1z" fill="#f25022"/><path d="M12.5 1H23v10.5H12.5z" fill="#7fba00"/><path d="M1 12.5h10.5V23H1z" fill="#00a4ef"/><path d="M12.5 12.5H23V23H12.5z" fill="#ffb900"/></g></svg> Download from Microsoft Store</a>
+      <a class="watch" href="#video"><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path stroke="none" d="M10 7.75 16.5 12 10 16.25z" fill="currentColor"/></svg> Watch tour</a>
+    </div>
+    <p class="options">SkimMail Full <span>·</span> <a href="#manage">Get Lite</a> <span>·</span> <a href="#portable">Portable EXEs</a></p>
+  </div>
+  <div class="demo">
+    <div class="map" hidden>
+      <div class="map-head">
+        <h2><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="10" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="17" width="7" height="4" rx="1.5"/></svg> Mailbox map</h2>
+        <div class="switch" role="group" aria-label="Size blocks by">
+          <button type="button" aria-pressed="true" data-metric="count">Messages</button>
+          <button type="button" aria-pressed="false" data-metric="mib">Storage</button>
+        </div>
+      </div>
+      <div class="tiles" role="group" aria-label="Select a sample category for its totals">
+        <button type="button" class="tile social" data-count="10600" data-mib="420.3" aria-pressed="false">
+          <svg class="icon people" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.75 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h3.5a4.5 4.5 0 0 1 4.5 4.5V20m.5-15.5a3.6 3.6 0 0 1 0 7m2 3.1c2.2.6 3.5 2 3.5 4.5V20"/></svg>
+          <span>Social</span><strong>10,600</strong>
+        </button>
+        <button type="button" class="tile promotions" data-count="9850" data-mib="756.4" aria-pressed="false">
+          <svg class="icon tag" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 10 10a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8L11 3H5a2 2 0 0 0-2 2z"/><circle cx="8" cy="8" r="1"/></svg>
+          <span>Promotions</span><strong>9,850</strong>
+        </button>
+        <button type="button" class="tile newsletters" data-count="6381" data-mib="408.8" aria-pressed="false">
+          <svg class="icon news" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20H19a2 2 0 0 0 2-2V7h-4m0 11a2 2 0 0 0 2 2M17 18V4H3v13.5A2.5 2.5 0 0 0 5.5 20ZM6.5 8h7m-7 4h7m-7 4h4"/></svg>
+          <span>Newsletters</span><strong>6,381</strong>
+        </button>
+        <button type="button" class="tile receipts" data-count="4310" data-mib="1698" aria-pressed="false">
+          <svg class="icon receipt" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V2l3.5 2L12 2l3.5 2L19 2v20l-3.5-2-3.5 2-3.5-2zM9 9h6m-6 5h5"/></svg>
+          <span>Receipts</span><strong>4,310</strong>
+        </button>
+        <button type="button" class="tile updates" data-count="2200" data-mib="1536" aria-pressed="false">
+          <svg class="icon bell" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 10a6.5 6.5 0 0 0-13 0C5.5 15 3 15.5 3 17h18c0-1.5-2.5-2-2.5-7ZM10 20a2.3 2.3 0 0 0 4 0M12 2v1"/></svg>
+          <span>Updates</span><strong>2,200</strong>
+        </button>
+        <button type="button" class="tile other" data-count="3940" data-mib="5270" aria-pressed="false">
+          <svg class="icon folder" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 3h20"/></svg>
+          <span>Other</span><strong>3,940</strong>
+        </button>
+      </div>
+      <div class="map-foot" role="status">
+        <span id="focus-name">Sample inbox</span>
+        <span id="focus-values">37,281 messages · 9.9 GiB</span>
+      </div>
+    </div>
+    <noscript><img class="preview" src="v2-manage-dark.png" alt="SkimMail groups 37,281 sample emails by message type."></noscript>
+  </div>
+</header>
+<aside class="notice wrap" aria-label="Google sign-in status">
+  <svg class="icon info" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.5"/></svg>
+  <p>Google hasn’t verified SkimMail or its Gmail permissions. Google may warn you or block sign-in. <a href="#offline">Try it offline <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></p>
+</aside>
+<section id="downloads" class="wrap area">
+  <h2>Choose your edition</h2>
+  <div class="editions">
+    <article id="full">
+      <h3><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.5 7 7 5.25a2.5 2.5 0 0 0 3 0L20.5 7"/></svg> SkimMail Full</h3>
+      <p>Organize Gmail, read messages, preview attachments and send mail from one window.</p>
+      <a class="store" href="https://apps.microsoft.com/detail/9NFXCHN4TT8W"><img src="microsoft-store.svg" width="161" height="44" alt="Get SkimMail Full from the Microsoft Store"></a>
+      <a class="more" href="#reading">Explore Full <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </article>
+    <article id="manage">
+      <h3><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="10" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="17" width="7" height="4" rx="1.5"/></svg> SkimMail Lite</h3>
+      <p>Map your inbox, manage labels and clear space in bulk. Keep reading and sending in Gmail.</p>
+      <a class="store" href="https://apps.microsoft.com/detail/9N8VHPQH3C3W"><img src="microsoft-store.svg" width="161" height="44" alt="Get SkimMail Lite from the Microsoft Store"></a>
+      <a class="more" href="#folders">Explore Lite <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </article>
+  </div>
+  <div id="portable">
+    <div class="port-row">
+      <h3><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Portable alternatives</h3>
+      <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe">Full EXE · 2.0.1.0</a>
+      <a id="lite-exe" href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe">Lite EXE · 1.0.14.0</a>
+    </div>
+    <details id="verify">
+      <summary>Both EXEs are unsigned. Check SHA-256 checksums and release notes</summary>
+      <p>These downloads require .NET Framework 4.8. Both are named <strong>SkimMail.exe</strong>, so save each in its own folder. Windows may warn about the publisher.</p>
+      <p>In the download folder, run <code>Get-FileHash .\SkimMail.exe</code> in PowerShell. Match the SHA-256 result to your edition before opening it.</p>
+      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.1.0">Full 2.0.1.0 release notes</a><br><code>565AD551F9B9C8EEC9637C5B72E79C5062B897A646901B1E2596291A605ECB48</code></p>
+      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Lite 1.0.14.0 release notes</a><br><code>0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44</code></p>
+    </details>
+  </div>
+</section>
+<section class="tour wrap area" id="video">
+  <div>
+    <small>Video tour</small>
+    <h2>Meet SkimMail 2.0</h2>
+    <p>See how the mailbox map works and how to switch between organizing and reading mail.</p>
+    <a class="more" href="https://youtu.be/3YIaqzb6AM0">Watch on YouTube <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <figure>
+    <a class="player" href="https://youtu.be/3YIaqzb6AM0" aria-label="Play Meet SkimMail 2.0">
+      <img src="v2-read-dark.png" loading="lazy" alt="" width="1380" height="849">
+      <span><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path stroke="none" d="M10 7.75 16.5 12 10 16.25z" fill="currentColor"/></svg> Play tour</span>
+    </a>
+    <figcaption>YouTube loads only when you choose Play or Watch tour.</figcaption>
+  </figure>
+</section>
+<section class="feature wrap area" id="reading" aria-labelledby="reading-title">
 <div class="feature-copy">
-<small>SkimMail Full · Public preview</small>
+<small>SkimMail Full</small>
 <h2 id="reading-title">From the map to a message</h2>
-<p>SkimMail Full includes everything in Lite and lets you read messages, preview attachments and send mail. Find your travel emails on the map, open an itinerary and reply in the same window.</p>
+<p>Find your travel emails on the map, open an itinerary and reply in the same window. Full includes all of Lite’s organizing tools.</p>
 <p>Pull the storage bar down for <strong>Reading mode</strong> and up for <strong>Manage mode</strong>. Your selection and filters stay in place.</p>
 <p>Click the arrows or press <kbd>Ctrl+H</kbd> to switch. Use <kbd>Space</kbd> for a quick look or <kbd>Ctrl+M</kbd> to see the map while reading.</p>
-<p class="availability"><a href="https://apps.microsoft.com/detail/9NFXCHN4TT8W"><strong>Get SkimMail Full from the Microsoft Store</strong></a><br><a href="#full">Portable EXE</a> · <a href="#setup">Setup instructions</a></p>
+<p class="availability"><a href="https://apps.microsoft.com/detail/9NFXCHN4TT8W"><strong>Get SkimMail Full from the Microsoft Store</strong></a><br><a href="#portable">Portable EXE</a> · <a href="#setup">Setup guide</a></p>
 </div>
 <figure>
 <fieldset class="compare">
@@ -78,14 +167,14 @@ poster.addEventListener('click', event => {
 <div><h3>Review before sending</h3><p>Compose, reply or forward in plain text. <strong>Review send</strong> shows the recipients and message. <strong>Send now</strong> sends immediately. The 30-second Undo period applies only to mailbox edits.</p></div>
 </div>
 </section>
-<section id="folders" aria-labelledby="folders-title">
+<section class="feature wrap area" id="folders" aria-labelledby="folders-title">
 <div class="feature-copy">
-<small>SkimMail Lite · Available now</small>
+<small>SkimMail Lite</small>
 <h2 id="folders-title">Which emails take up the most space?</h2>
 <p>Switch the sample map from <strong>Messages</strong> to <strong>Storage</strong>. Social has the most messages, but Other takes up more than half the space.</p>
 <p>SkimMail Lite builds the map from message headers, labels and size estimates. Click a group to filter the list or right-click to organize it. Lite has no reader or composer.</p>
 <p><a href="#quota">Connect Google storage</a> or explore with local estimates. Drag the dividers to resize the panels. Press <kbd>Ctrl+B</kbd> to collapse folders to icons.</p>
-<p class="availability" id="lite-exe"><a href="https://apps.microsoft.com/detail/9N8VHPQH3C3W"><strong>Get SkimMail Lite from the Microsoft Store</strong></a><br><a href="#manage">Portable EXE</a> · <a href="#setup">Setup instructions</a></p>
+<p class="availability"><a href="https://apps.microsoft.com/detail/9N8VHPQH3C3W"><strong>Get SkimMail Lite from the Microsoft Store</strong></a><br><a href="#portable">Portable EXE</a> · <a href="#setup">Setup guide</a></p>
 </div>
 <figure>
 <fieldset class="compare">
@@ -109,57 +198,79 @@ poster.addEventListener('click', event => {
 </fieldset>
 </figure>
 </section>
-<div class="safety"><h2>How both editions protect your mail</h2>
+<section id="mail-privacy" class="wrap area safety">
+<small><svg class="icon shield" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-2 1.8-5.5 3-9 3v6c0 5 3.6 8.6 9 11 5.4-2.4 9-6 9-11V5c-3.5 0-7-1.2-9-3Z"/><path d="m8 12 3 3 5-6"/></svg> Local protection</small>
+<h2>How both editions protect your mail</h2>
 <div class="three"><div><h3>Encrypted on this PC</h3><p>Windows encrypts your Gmail index, pending edits and saved Google refresh token. After Google sign-in, protect your cache with a 4-digit or 6-digit SkimMail PIN and optionally enable Windows Hello.</p></div>
 <div><h3>3 incorrect PINs</h3><p>Three consecutive wrong app PINs erase the local cache and pending edits and sign you out. A successful unlock resets the count.</p></div>
 <div><h3>7 days without unlocking</h3><p>Windows schedules cleanup even when the app is closed. If the PC is unavailable, cleanup waits until Windows can run the task.</p></div></div>
-<p class="rule"><strong>Local cleanup leaves Gmail, original archives and copies you saved yourself untouched.</strong> After five idle minutes, the connected dashboard hides in the tray. Use Lock &amp; exit to end the session.</p></div>
-<h2 id="setup">Get started on Windows</h2>
+<p class="rule"><strong>Local cleanup leaves Gmail, original archives and copies you saved yourself untouched.</strong> After five idle minutes, the connected dashboard hides in the tray. Use Lock &amp; exit to end the session.</p>
+<p>SkimMail connects directly to Google. Reading mode fetches the message you open. External images stay blocked until you choose to load them. <a href="privacy.html#reader">How SkimMail handles message content</a></p>
+</section>
+<section id="setup" class="wrap area guide">
+  <div><small>Windows guide</small><h2>Get started</h2><p>Install one edition, then sign in with Google or explore a practice inbox offline.</p></div>
+  <div class="questions">
+<details id="install"><summary>Install or switch editions</summary>
 <p><strong>Already running SkimMail?</strong> Finish drafts, review pending changes and choose <strong>Lock &amp; exit</strong> or <strong>Exit SkimMail</strong> in the tray. Closing the window can leave it running. Only one edition can run at a time.</p>
 <ol>
 <li><strong>Install from the Microsoft Store.</strong> Choose <a href="#full">SkimMail Full</a> for reading and sending or <a href="#manage">SkimMail Lite</a> for management only. Open your edition from the Start menu.</li>
-<li><strong>Prefer a portable EXE?</strong> Use the EXE link under your edition instead. Both files are named <strong>SkimMail.exe</strong>. Keep them in separate folders and check the <a href="#verify">SHA-256 checksum</a> before opening. The unsigned EXEs require .NET Framework 4.8. Windows may warn about the publisher.</li>
+<li><strong>Prefer a portable EXE?</strong> Choose your edition under <a href="#portable">Portable alternatives</a>. Both files are named <strong>SkimMail.exe</strong>. Keep them in separate folders and check the <a href="#verify">SHA-256 checksum</a> before opening. The unsigned EXEs require .NET Framework 4.8. Windows may warn about the publisher.</li>
 <li><strong>Choose how to start.</strong> Sign in with Google or open an offline archive. Google shows the name SkimMail for both editions. No developer setup is needed.</li>
 </ol>
 <p>Each Store edition has its own local cache and PIN. The two portable editions share a cache and PIN with each other. When switching, review pending changes in the old copy first. You may need to sign in again and create a PIN.</p>
-<div class="choices">
-<article><h3>Sign in with Google first</h3><p>SkimMail starts with <strong>Include reading, sending and Gmail edits</strong> checked. Lite calls this <strong>Include Gmail edits at sign-in</strong>. Clear it to scan metadata only. Choose <strong>Sign in with Google</strong>. If you previously granted metadata access only, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p></article>
-<article><h3>Try it without signing in</h3><p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. MBOX supports management only. Edits are simulated in memory and leave the file unchanged.</p></article>
-</div>
+</details>
+<details id="account"><summary>Sign in with Google and set a PIN</summary>
+<p>SkimMail starts with <strong>Include reading, sending and Gmail edits</strong> checked. Lite calls this <strong>Include Gmail edits at sign-in</strong>. Clear it to scan metadata only. Choose <strong>Sign in with Google</strong>. If you previously granted metadata access only, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p>
 <p><strong>Returning?</strong> Choose <strong>Unlock and sync</strong> with your PIN or Windows Hello. You may need to sign in once after upgrading or if Google access expires. Your existing PIN still works. Change it in Settings.</p>
-<h2 id="quota">Connect Google storage in either edition</h2>
+</details>
+<details id="offline"><summary>Try SkimMail without signing in</summary>
+<p><a href="SkimMail-sample.mbox" download>Download the practice inbox</a> and select <strong>Open MBOX file</strong>. Explore 120 fictional messages or use your own extracted archive. MBOX supports management only. Edits are simulated in memory and leave the file unchanged.</p>
+</details>
+<details id="quota"><summary>Connect Google storage</summary>
 <p>On first sign-in, select <strong>Show Google storage at sign-in</strong>. It’s optional and off by default. If you’ve already signed in, turn on Sync, click the storage figures at the top and choose <strong>Connect Google storage</strong>. Use the same Google account in your browser.</p>
 <p>Google asks for permission to use SkimMail’s app data folder in Drive. Each edition requests only storage figures, holds them in memory and never lists, reads or writes your Drive files. The header refreshes about every five minutes during sync. Choose <strong>Sync now</strong> to refresh sooner.</p>
 <details><summary>Why can the map and Google storage totals differ?</summary>
 <p>Google reports your account limit and combined usage. Available space takes all services into account. If Google omits the Gmail breakdown, Gmail shows a dash and <strong>All used</strong> shows combined usage.</p>
 <p>The map estimates sizes for the messages loaded on this PC that match your filters. <strong>Indexed est.</strong> means the header is using a local estimate. When you open an MBOX file, the bar compares the selection with the whole archive.</p></details>
-<h2>Explore while Gmail loads</h2>
+</details>
+<details id="sync"><summary>Browse mail during the first sync</summary>
 <p>Browse the first batches while the scan continues. With <strong>Sync on</strong>, the app checks for changes about once a minute. Use <strong>Sync now</strong> to check sooner. Large mailboxes can take time. An encrypted checkpoint lets you resume later.</p>
 <p>Closing a connected dashboard hides it in the Windows tray. Sync and automatic edits can continue. Double-click the tray icon to unlock, or right-click and choose <strong>Exit SkimMail</strong> to quit.</p>
 <p>Choose <a href="welcome.png">light</a> or <a href="welcome-dark.png">dark</a> mode and your preferred font on the welcome screen. The app remembers your choices.</p>
-<h2>Work with Gmail labels</h2>
+</details>
+<details id="labels"><summary>Organize Gmail labels and folders</summary>
 <p>Expand nested folders or choose <strong>Label</strong> on the map. A message with both Travel and Work appears in both folders and counts once in the <strong>Travel + Work</strong> tile.</p>
 <div class="choices">
 <article><h3>Add a label or move a message</h3><p>Right-click a block or select messages. <strong>Add label</strong> keeps messages in Inbox. <strong>Move to</strong> a label removes them from Inbox. Both preserve other labels. Hover over the Labels column to see the full list.</p></article>
 <article><h3>Manage your folders</h3><p>With Sync and Gmail edits on, choose <strong>+</strong> to create a label. Right-click a label to add a nested label, rename it or delete it. Deleting a label removes it from every message in Gmail, including mail still loading. The messages stay in Gmail.</p></article>
 </div>
 <p>Label deletion requires confirmation. Use <strong>Undo</strong> or <strong>Cancel queued</strong> within 30 seconds to stop a folder change. Once applied, deleting a label is permanent. The offline MBOX view uses simulated folders.</p>
-<h2>Organize mail in groups</h2>
+</details>
+<details id="groups"><summary>Manage groups and undo edits</summary>
 <ol>
 <li><strong>Find a group.</strong> Compare message counts and estimated storage. Group by sender, domain, message type, year or Gmail label. Click a block to narrow the list or use search. With Lite, open Gmail to check message contents and attachments.</li>
 <li><strong>Stage your changes.</strong> Right-click a block to star, unstar, label, move, archive or delete only the matching messages loaded so far. Delete moves mail to Trash when applied.</li>
 <li><strong>Choose when to sync.</strong> Sync starts on. Green means on and red means off. The border turns green when Gmail editing is on and yellow when it is paused or unavailable. When both are on, new actions can apply automatically after 30 seconds even in the tray. Another action restarts the timer. Choose <strong>Undo</strong> for the last action or <strong>Cancel queued</strong> for the current batch. Trash requires separate confirmation. Edits in an unlocked session do not prompt for a PIN or open Google sign-in.</li>
 </ol>
-<section><h2>Want to review every change?</h2><p>Turn <strong>Sync off</strong> before editing. This pauses new checks and automatic mailbox edits. Requests in progress can finish. Earlier pending edits stay in <strong>Review</strong> when sync resumes. Manual Apply covers the entire queue across filters. Discard unwanted changes first.</p><p>Try a single noncritical message. Undo only works before Gmail applies the edit. If a batch stops, check Gmail before retrying.</p></section>
-<h2>What stays on your computer?</h2>
+<h3>Want to review every change?</h3><p>Turn <strong>Sync off</strong> before editing. This pauses new checks and automatic mailbox edits. Requests in progress can finish. Earlier pending edits stay in <strong>Review</strong> when sync resumes. Manual Apply covers the entire queue across filters. Discard unwanted changes first.</p><p>Try a single noncritical message. Undo only works before Gmail applies the edit. If a batch stops, check Gmail before retrying.</p>
+</details>
+<details id="local"><summary>What stays on this PC?</summary>
 <p>The Gmail scan reads your account address, sender, subject, dates, labels, mailing list ID, message and history IDs and estimated sizes. The scan skips bodies and attachments. Google’s edit permission also allows reading and sending mail. SkimMail Lite uses it for mailbox management. The <a href="#reading">full version of SkimMail</a> also uses it to open selected messages and send mail you confirm.</p>
 <p>The Google refresh token is encrypted with your local index and pending edits. Access tokens stay in memory. Your session key stays in memory while the dashboard is hidden. Use <strong>Lock &amp; exit</strong> to end the session. Choose <strong>Log out</strong> to forget the saved sign-in and lock the cache while keeping pending changes. Both editions connect directly to Google for mail and storage. There is no SkimMail mailbox server or analytics. In the full version, choosing <strong>Show images</strong> also contacts external image hosts.</p>
-<h2>When is my data removed?</h2>
+</details>
+<details id="cleanup"><summary>When is local data removed?</summary>
 <p>Three consecutive incorrect SkimMail PINs or seven days without a successful unlock trigger removal of the local Gmail index, saved refresh token, PIN record and pending edits. Background sync never extends this deadline. Windows schedules cleanup even when the app is closed. A sleeping, powered-off or signed-out PC can delay cleanup until Windows can run the task.</p>
 <p>Use Settings to erase the cache sooner. Gmail messages, original archives and backups stay intact. See the <a href="privacy.html">privacy policy</a> for details on storage and revoking access.</p>
-<details><summary>Verify your SkimMail.exe download</summary>
-<p id="verify">In PowerShell, open the download folder and run <code>Get-FileHash .&#92;SkimMail.exe</code>. Match the SHA-256 result to the edition you chose. Both portable downloads have the same filename.</p>
-<p><strong>SkimMail Full · EXE 2.0.1.0</strong><br><code>565AD551F9B9C8EEC9637C5B72E79C5062B897A646901B1E2596291A605ECB48</code></p>
-<p><strong>SkimMail Lite 1.0.14.0 · Management only</strong><br><code>0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44</code></p></details>
+</details>
+  </div>
+</section>
 </main>
-<footer>SkimMail for Windows <a href="terms.html">Terms of service</a> <a href="mailto:nk4556@gmail.com">Contact support</a><a href="https://github.com/NareshKr3-hash/SkimMail">GitHub guide</a></footer></body></html>
+<footer class="wrap">
+  <a class="brand" href="./"><img src="skimmail.png" width="31" height="31" alt="">SkimMail</a>
+  <a href="privacy.html">Privacy policy</a>
+  <a href="terms.html">Terms of service</a>
+  <a href="mailto:nk4556@gmail.com">Contact support</a>
+  <a href="https://github.com/NareshKr3-hash/SkimMail">GitHub <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</footer>
+</body>
+</html>

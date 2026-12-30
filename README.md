@@ -18,7 +18,7 @@ Both portable downloads are unsigned and require .NET Framework 4.8. Save each *
 
 [Website](https://nareshkr3-hash.github.io/SkimMail/) · [Meet SkimMail 2.0](https://nareshkr3-hash.github.io/SkimMail/#video) · [Watch on YouTube](https://youtu.be/3YIaqzb6AM0) · [Privacy](https://nareshkr3-hash.github.io/SkimMail/privacy.html) · [Terms](https://nareshkr3-hash.github.io/SkimMail/terms.html)
 
-## SkimMail Full · Public preview
+## SkimMail Full
 
 [Compare Manage and Reading modes](https://nareshkr3-hash.github.io/SkimMail/#reading) with a fictional mailbox. To use Reading mode, connect Gmail with reading, sending and edits enabled.
 
