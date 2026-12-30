@@ -325,8 +325,8 @@ footer .brand{margin-right:auto;font-size:20px}
 }
 /* Interactive edition comparison. The two panels share a moving edge with the storage bar. */
 .map{padding:0;overflow:hidden;--gutter:clamp(16px,1.6vw,23px)}
-.demo-controls,.editions-toggle,.demo-controls button,.demo-bar,.grip,.mail-heading,.mail-heading span,.from-line,.ticket-head,.ticket-time,.route,.route>span{display:flex;align-items:center}
-.demo-controls,.demo-bar,.mail-heading,.ticket-head,.ticket-time,.route{justify-content:space-between}
+.demo-controls,.editions-toggle,.demo-controls button,.demo-bar,.grip,.from-line,.ticket-head,.ticket-time,.route,.route>span{display:flex;align-items:center}
+.demo-controls,.demo-bar,.ticket-head,.ticket-time,.route{justify-content:space-between}
 .demo-controls{padding:12px var(--gutter);gap:6px}
 .editions-toggle{position:relative;isolation:isolate;background:var(--page);border:1px solid var(--line);padding:3px;border-radius:11px}
 .editions-toggle::before{content:"";position:absolute;inset:3px 50% 3px 3px;background:var(--cool);border-radius:8px;z-index:-1;transition:transform .38s ease,background-color .38s}
@@ -346,7 +346,6 @@ footer .brand{margin-right:auto;font-size:20px}
 #demo-stage.dragging{--travel:0s}
 #lite-demo,#full-demo{transition:clip-path var(--travel);padding:16px var(--gutter)}
 #lite-demo{clip-path:inset(var(--edge) 0 0);padding-top:calc(var(--bar) + 16px)}
-#full-demo{position:absolute;inset:0;clip-path:inset(0 0 calc(100% - var(--edge)));padding-bottom:calc(var(--bar) + 16px);display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
 .demo-bar{
   position:absolute;z-index:2;inset:var(--edge) 0 auto;width:100%;height:var(--bar);
   transform:translateY(calc(0% - var(--edge)));transition:top var(--travel),transform var(--travel);
@@ -366,21 +365,173 @@ footer .brand{margin-right:auto;font-size:20px}
 }
 .demo-quota{display:grid;width:45%;max-width:228px;grid-template-columns:auto auto;gap:5px;justify-content:space-between;font-size:11px;line-height:1.2;font-variant-numeric:tabular-nums}
 .demo-quota i{grid-column:1/-1;height:5px;border-radius:4px;background:linear-gradient(to right,#baa4ff 70.53%,#87b6ff 70.53% 81.7%,#66e2d1 81.7%)}
-.mail-heading{font-size:12px;color:var(--muted)}
-.mail-heading span:first-child{font-weight:650;color:var(--accent);gap:7px;font-size:13px}
-#full-demo h2{font-size:clamp(21px,1.9vw,27px);letter-spacing:-.035em}
-.from-line{gap:11px;font-size:13px;line-height:1.4}
-.from-line .avatar{display:grid;place-items:center;font-weight:650;font-size:17px;border-radius:50%;width:38px;height:38px;background:#bc4477;color:white}
-.from-line div span,.from-line>span:last-child{display:block;color:var(--muted);font-size:12px;margin-left:auto}
-#full-demo p{font-size:14px;line-height:1.45;color:var(--ink)}
-.boarding{background:linear-gradient(120deg,var(--quiet),color-mix(in srgb,var(--quiet) 60%,var(--paper)));border-radius:13px;padding:14px 18px;font-size:12px;line-height:1.4;color:var(--muted)}
-.ticket-head strong{font-size:11px;letter-spacing:.11em;color:var(--accent)}
-.route{gap:16px;margin:11px 0 13px}
-.route strong{font:780 25px/1.2 Manrope,sans-serif;letter-spacing:-.025em;display:block}
+/* The website's sample inbox uses the available card width, including when expanded. */
+.map{container:mailbox / inline-size}
+.demo-controls .expand-demo{width:32px;border-radius:7px}
+.sample-hint,.expand-demo span,.demo-breakdown,.demo-profile{display:none}
+.sample-hint{color:var(--muted);font-weight:500;font-size:12px;margin-left:12px}
+.sample-hint::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:7px;vertical-align:2px}
+@container mailbox (min-width:470px){
+  .demo-controls .expand-demo{width:auto;padding:0 8px}
+  .expand-demo span{display:inline}
+}
+@container mailbox (min-width:610px){.sample-hint{display:inline}}
+.expand-demo .icon{width:17px;height:17px}
+.expand-demo .close-icon,#mailbox-view .expand-icon,.back-to-mail{display:none}
+#mailbox-view .close-icon{display:block}
+.demo-controls .play-demo{margin-left:auto;padding-inline:6px}
+.demo-controls .expand-demo:hover,.demo-controls .play-demo:hover{background:var(--quiet);border-radius:7px}
+#mailbox-view{width:min(1160px,96vw);max-width:none;max-height:96dvh;padding:0;border:none;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 20px 95px #06092160}
+#mailbox-view::backdrop{background:#07091ac4;backdrop-filter:blur(5px)}
+body:has(#mailbox-view[open]){overflow:hidden}
+#mailbox-view .tiles{height:clamp(320px,calc(92dvh - 248px),580px)}
+@container mailbox (max-width:510px){
+  #mailbox-view .tiles{height:clamp(318px,calc(90dvh - 245px),360px)}
+}
+.view-map #lite-demo{clip-path:none;padding-block:16px calc(var(--bar) + 16px);transition:none}
+.view-map #full-demo,.view-map .map-head h2{visibility:hidden;position:absolute}
+.view-map .back-to-mail{display:flex;align-items:center;gap:6px;color:var(--accent);font-size:13px;font-weight:630}
+#full-demo{
+  --pad:clamp(12px,2.9cqw,20px);
+  scroll-margin-top:88px;
+  position:absolute;inset:0;clip-path:inset(0 0 calc(100% - var(--edge)));
+  display:grid;grid-template-columns:48px 30% minmax(0,1fr);grid-template-rows:52px minmax(0,1fr);
+  padding:0 0 var(--bar);border-top:1px solid var(--line);
+  text-align:left;font-size:12px;line-height:1.45;
+}
+#full-demo button,.inbox-toolbar label,.mail-actions,.inbox-toolbar,.respond,.mail-notice,.sample-draft>div{display:flex;align-items:center;gap:6px}
+#full-demo button{font-weight:550;font-size:12px;min-height:30px;border-radius:7px;padding:0 8px;color:var(--muted)}
+#full-demo .icon{height:16px;width:16px}
+#full-demo button:focus-visible,.map .demo-controls button:focus-visible{outline-offset:-2px;outline-width:2px}
+#full-demo button:is(:hover,[aria-pressed=true]),#full-demo button:is([data-action=reply],[data-action=compose]){color:var(--accent);background:var(--quiet)}
+#full-demo button:is([data-action=reply],[data-action=compose]):hover{color:#fff;background:#5644ce}
+.inbox-rail,.mail-list,.reading-pane{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+.inbox-rail,.mail-list{border-right:1px solid var(--line)}
+.inbox-rail{grid-row:1/3;padding:9px 5px;background:var(--page);scrollbar-width:none}
+#full-demo .inbox-rail button{width:100%;justify-content:center;min-height:34px;padding:0;margin-bottom:3px}
+.inbox-rail span,.inbox-rail strong,.inbox-toolbar select{display:none}
+.inbox-rail strong+button[data-folder=Travel]{margin-top:15px}
+[data-folder=Travel] .icon{color:#db6598}
+[data-folder=Work] .icon{color:var(--accent)}
+[data-folder=Shopping] .icon{color:#548bed}
+[data-folder=Personal] .icon{color:var(--mint)}
+.inbox-toolbar{grid-column:2/-1;padding:0 10px;gap:5px;border-bottom:1px solid var(--line)}
+.inbox-toolbar h2{font:740 16px/1.2 Manrope,sans-serif;padding-inline:4px 8px;white-space:nowrap;letter-spacing:-.02em}
+.inbox-toolbar label{flex:1;min-width:0;background:var(--page);color:var(--muted);border-radius:7px;border:1px solid var(--line);padding:0 8px;height:31px}
+.inbox-toolbar input,.inbox-toolbar select,.sample-draft textarea{color:var(--ink);font:inherit;background:transparent;min-width:0}
+.inbox-toolbar input{border:none;outline:none;width:100%;padding:0}
+.inbox-toolbar input::placeholder{color:var(--muted);opacity:1}
+.inbox-toolbar label:focus-within{outline:2px solid var(--accent)}
+#full-demo [data-action=show-map] span{display:none}
+.mail-list{padding:5px}
+#full-demo .mail-list button{display:block;text-align:left;padding:9px 10px;width:100%;font-weight:430;line-height:1.5;margin-bottom:2px}
+.mail-list :is(strong,span){display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.mail-list strong{font-size:12px;font-weight:660}
+.mail-list .starred strong::after{content:"★";float:right;color:#e6a032}
+.mail-list span:last-child{font-size:10px;font-weight:520;margin-top:3px}
+.reading-pane{position:relative;padding:0 var(--pad) 12px}
+.mail-actions{justify-content:flex-end;gap:1px;min-height:46px}
+.mail-actions strong{margin-right:auto;color:var(--accent);font-size:11px;font-weight:600}
+#full-demo .mail-actions button{padding:0;justify-content:center;width:30px}
+#full-demo [data-action=star][aria-pressed=true] .icon{fill:#f9bd49;color:#c98514}
+#full-demo [data-action=trash]:hover{color:#c42e53;background:#ffe6ec}
+.reading-pane h3{font:740 clamp(17px,3.25cqw,22px)/1.22 Manrope,sans-serif;letter-spacing:-.03em}
+.from-line{gap:8px;font-size:12px;line-height:1.35;margin:13px 0}
+.from-line .avatar{display:grid;place-items:center;font-weight:660;font-size:14px;border-radius:50%;width:32px;height:32px;background:#b84377;color:white}
+.avatar[data-label=Shopping]{background:#3670c6}
+.avatar[data-label=Work]{background:#6754c9}
+.avatar[data-label=Personal]{background:#108477}
+.from-line div span,.from-line .received{display:block;color:var(--muted);font-size:11px;margin-left:auto}
+.open-message p{font-size:13px;line-height:1.55;color:var(--ink)}
+.boarding{background:linear-gradient(120deg,var(--quiet),color-mix(in srgb,var(--quiet) 60%,var(--paper)));border-radius:11px;padding:12px 14px;font-size:11px;line-height:1.4;color:var(--muted);margin-top:12px}
+.ticket-head strong{font-size:10px;letter-spacing:.11em;color:var(--accent)}
+.route{gap:11px;margin:7px 0 9px}
+.route strong{font:780 21px/1.2 Manrope,sans-serif;letter-spacing:-.025em;display:block}
 .route div:last-child{text-align:right}
-.route>span{flex:1;color:var(--accent);gap:9px}
+.route>span{flex:1;color:var(--accent);gap:5px}
 .route>span::before,.route>span::after{content:"";flex:1;border-top:1px dashed currentColor;opacity:.64}
-.ticket-time{border-top:1px solid color-mix(in srgb,var(--accent) 24%,transparent);padding-top:11px;font-weight:540;color:var(--ink)}
+.ticket-time{border-top:1px solid color-mix(in srgb,var(--accent) 24%,transparent);padding-top:8px;font-weight:540;color:var(--ink)}
+.sample-file{margin:12px 0}
+.sample-file summary{color:var(--accent);font-weight:570}
+.sample-file p{background:var(--page);font-size:13px;margin-top:6px;padding:10px;border-radius:7px}
+.respond{margin-top:13px}
+.empty-mail{padding:36px 0;text-align:center;color:var(--muted)}
+.mail-notice{position:sticky;bottom:0;background:var(--cool);color:var(--mint);justify-content:space-between;margin-top:6px;border-radius:9px;padding:4px 8px;font-weight:580}
+.sample-draft{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;gap:9px;padding:var(--pad);overflow:auto}
+.reading-pane:has(.sample-draft:not([hidden])) :is(.open-message,.mail-actions,.empty-mail){display:none}
+.draft-recipient,.sample-draft>div{color:var(--muted)}
+.sample-draft textarea{width:100%;flex:1;min-height:56px;border-radius:7px;background:var(--page);border:1px solid var(--line);padding:10px;resize:none}
+.sample-draft>div{justify-content:space-between;font-size:11px}
+#full-demo .sample-draft button{color:var(--accent);background:var(--quiet)}
+@container mailbox (min-width:620px){
+  #full-demo [data-action=show-map] span{display:inline}
+  #full-demo .mail-list button{padding:10px 12px}
+  .mail-list strong{font-size:13px}
+}
+@container mailbox (min-width:800px){
+  #mailbox-view #demo-stage{--bar:66px}
+  .demo-quota{display:none}
+  .demo-profile{display:block;font-size:13px;font-weight:630;text-align:right}
+  .demo-profile span{display:block;color:#cefff9;font-weight:480;font-size:11px}
+  .demo-breakdown{display:flex;justify-content:space-between;gap:4cqw;font-size:11px;text-align:left;color:#eceaff;line-height:1.5}
+  .demo-breakdown b{display:block;font-size:14px;font-weight:640;color:#fff}
+  .demo-breakdown span:not(:last-child)::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#baa4ff;vertical-align:1px}
+  .demo-breakdown span:nth-child(2)::before{background:#87b6ff}
+  .demo-breakdown span:nth-child(3)::before{background:#66e2d1}
+  #full-demo{grid-template-columns:17% 27% minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);font-size:14px;--pad:26px}
+  .inbox-rail{padding:10px;scrollbar-width:thin}
+  .inbox-rail span,.inbox-rail strong{display:block}
+  .inbox-rail strong{font-size:12px;color:var(--muted);padding:10px}
+  .inbox-rail strong+button[data-folder=Travel]{margin-top:0}
+  #full-demo .inbox-rail button{justify-content:start;gap:10px;padding:6px 10px;font-size:13px}
+  .inbox-toolbar{padding-inline:15px;gap:12px}
+  .inbox-toolbar h2{font-size:19px}
+  #full-demo .inbox-toolbar button,#full-demo .respond button,.inbox-toolbar label{font-size:14px;height:36px;padding-inline:12px}
+  .mail-list{padding:8px}
+  #full-demo .mail-list button,.from-line,.mail-list strong,.mail-actions strong{font-size:14px}
+  #full-demo .mail-list button{padding:12px 15px}
+  .mail-list span:last-child,.from-line .received,.from-line div span{font-size:12px}
+  .mail-actions{min-height:58px;gap:5px}
+  .reading-pane h3{font-size:25px}
+  .from-line{margin:18px 0;gap:11px}
+  .from-line .avatar{width:40px;height:40px;font-size:17px}
+  .open-message p{font-size:15px}
+  .boarding{font-size:13px;padding:18px 20px;margin:20px 0}
+  .ticket-head strong{font-size:12px}
+  .route{margin:14px 0}
+  .route strong{font-size:28px}
+  .respond{margin-top:20px}
+}
+@container mailbox (max-width:510px){
+  #full-demo{grid-template-columns:100%;grid-template-rows:46px 66px minmax(0,1fr)}
+  .inbox-rail,.inbox-toolbar h2,#full-demo [data-action=compose] span{display:none}
+  .inbox-toolbar{grid-column:1;gap:4px;padding:0 6px}
+  .inbox-toolbar select{display:block;width:89px;border:none;background:var(--paper);font-weight:650;padding:5px 0}
+  #full-demo .inbox-toolbar button{padding-inline:6px}
+  .mail-list{display:flex;gap:4px;scroll-snap-type:x proximity;border:0;border-bottom:1px solid var(--line);padding:5px 8px;scrollbar-width:none}
+  #full-demo .mail-list button{flex:none;width:clamp(130px,41%,170px);margin:0;padding:7px 10px;scroll-snap-align:start}
+  .mail-list span:last-child{display:none}
+  .reading-pane{padding-bottom:6px}
+  .mail-actions{min-height:36px}
+  .from-line{margin:8px 0}
+  .from-line .avatar{width:28px;height:28px}
+  .boarding{margin-top:8px;padding:9px 12px}
+  .route{margin:3px 0}
+  .route strong{font-size:18px}
+  .ticket-time{padding-top:5px}
+  .respond{margin-top:8px}
+}
+@container mailbox (max-width:365px){
+  .demo-controls{gap:1px;padding-inline:9px}
+  .demo-controls button{font-size:11px}
+  .editions-toggle button{width:59px}
+  .demo-controls .play-demo{padding-inline:2px}
+  .play-demo svg{display:none}
+  .view-map .back-to-mail{font-size:11px;gap:3px}
+  .view-map .back-to-mail svg{display:none}
+  #full-demo .inbox-toolbar label{padding-inline:5px}
+  .inbox-toolbar label svg{display:none}
+}
 #downloads h2{margin-bottom:12px}
 .edition-note{margin-bottom:28px}
 @media(max-width:580px){
@@ -390,15 +541,12 @@ footer .brand{margin-right:auto;font-size:20px}
   .demo-controls button{font-size:12px;gap:5px}
   .grip{font-size:12px;gap:4px}
   .demo-quota{font-size:10px}
-  .boarding{padding:14px}
 }
 @media(max-width:395px){
   .editions-toggle button{width:61px}
   .demo-quota{width:39%;grid-template-columns:1fr;text-align:right}
   .demo-quota span:first-child{display:none}
   .demo-controls button,.grip{font-size:11px}
-  .route{gap:10px}
-  .route strong{font-size:21px}
 }
 @media(forced-colors:active){
   .demo-bar,.editions-toggle button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}

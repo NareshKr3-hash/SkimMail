@@ -155,6 +155,180 @@ function setupMap(map) {
   new ResizeObserver(layout).observe(board);
 }
 
+// This miniature inbox only changes the sample objects in this page.
+function setupInbox(panel, openMap) {
+  const messages = [
+    {from: 'Skyways', subject: 'Your flight itinerary', label: 'Travel', day: 24,
+      text: 'Hi Nora, your flight to Mumbai is confirmed.', flight: true},
+    {from: 'Maya Chen', subject: 'Design review', label: 'Work', day: 23, starred: true,
+      text: 'Hi Nora, shall we meet at 10 on Monday to review the new layouts? I’ll bring the printed proofs.'},
+    {from: 'Field Notes', subject: 'A weekend in Goa', label: 'Travel', day: 22,
+      text: 'Start in Fontainhas for a morning walk past the painted houses. Stop for fresh bread before taking the ferry to Divar Island.'},
+    {from: 'Studio North', subject: 'Your order is on its way', label: 'Shopping', day: 21, attachment: true,
+      text: 'Your blue notebook and fountain pen are packed. Expect your parcel on Thursday.'},
+    {from: 'Arjun Rao', subject: 'Sunday brunch', label: 'Personal', day: 20, starred: true,
+      text: 'I booked a table on the terrace for 11. Bring your camera so we can walk through the park afterwards!'},
+    {from: 'Oak & Pine', subject: 'December receipt', label: 'Shopping', day: 19, folder: 'Archive',
+      text: 'Thanks for visiting our shop, Nora. We received your payment for the oak desk lamp.'},
+    {from: 'City Gallery', subject: 'Opening night', label: 'Personal', day: 18, folder: 'Archive',
+      text: 'Your two seats are reserved for the photography exhibition. Doors open at 6 pm on Friday.'}
+  ];
+  const find = selector => panel.querySelector(selector);
+  const list = find('.mail-list');
+  const folders = panel.querySelectorAll('[data-folder]');
+  const picker = find('select');
+  const search = find('input');
+  const pane = find('.reading-pane');
+  const draft = find('.sample-draft');
+  const text = find('textarea');
+  const notice = find('.mail-notice');
+  const star = find('[data-action="star"]');
+  let selected = messages[0];
+  let undo;
+
+  for (const msg of messages) {
+    msg.folder ??= 'Inbox';
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.innerHTML = '<strong></strong><span></span><span></span>';
+    row.firstChild.textContent = msg.from;
+    row.children[1].textContent = msg.subject;
+    row.lastChild.textContent = msg.label;
+    row.addEventListener('click', () => {
+      selected = msg;
+      render();
+    });
+    msg.row = row;
+    list.append(row);
+  }
+
+  function matches(msg) {
+    const folder = picker.value;
+    if (msg.folder === 'Trash' && folder !== 'Trash') return false;
+    const inFolder = folder === 'All mail' || folder === msg.folder ||
+      folder === msg.label || (folder === 'Starred' && msg.starred);
+    if (!inFolder) return false;
+    return [msg.from, msg.subject, msg.label, msg.text].join(' ').toLowerCase()
+      .includes(search.value.trim().toLowerCase());
+  }
+
+  function closeDraft() {
+    text.value = '';
+    draft.hidden = true;
+  }
+  function render() {
+    closeDraft();
+    const shown = messages.filter(matches);
+    if (!shown.includes(selected)) selected = shown[0];
+    for (const button of folders) button.setAttribute('aria-pressed', button.dataset.folder === picker.value);
+    find('.inbox-toolbar h2').textContent = picker.value;
+    for (const msg of messages) {
+      msg.row.hidden = !shown.includes(msg);
+      msg.row.setAttribute('aria-pressed', msg === selected);
+      msg.row.classList.toggle('starred', !!msg.starred);
+    }
+    find('.empty-mail').hidden = !!selected;
+    find('.empty-mail').textContent = search.value ? 'No matching messages' : 'No messages here';
+    find('.mail-actions').hidden = find('.open-message').hidden = !selected;
+    pane.scrollTop = 0;
+    if (!selected) return;
+    const {from, subject, text: body, day, label, starred, flight, folder} = selected;
+    find('.open-message h3').textContent = subject;
+    find('.from-line strong').textContent = from;
+    find('.avatar').textContent = from[0];
+    find('.avatar').dataset.label = label;
+    find('.received').textContent = 'Dec ' + day;
+    find('.open-message p').textContent = body;
+    find('.boarding').hidden = !flight;
+    find('.sample-file').hidden = !selected.attachment;
+    find('.sample-file').open = false;
+    star.setAttribute('aria-pressed', String(!!starred));
+    find('[data-action="archive"]').hidden = folder !== 'Inbox';
+    find('[data-action="trash"]').hidden = folder === 'Trash';
+  }
+
+  function chooseFolder(folder) {
+    picker.value = folder;
+    search.value = '';
+    list.scrollTop = list.scrollLeft = 0;
+    selected = null;
+    render();
+  }
+  for (const button of folders) button.addEventListener('click', () => chooseFolder(button.dataset.folder));
+  picker.addEventListener('change', () => chooseFolder(picker.value));
+  search.addEventListener('input', render);
+
+  function compose(action) {
+    const reply = action === 'reply';
+    const forward = action === 'forward';
+    find('.sample-draft h3').textContent = reply ? 'Reply' : forward ? 'Forward' : 'New message';
+    find('.draft-recipient').textContent = 'To ' + (reply ? selected.from : 'Sam · sample contact');
+    find('.draft-subject').textContent = reply ? 'Re: ' + selected.subject :
+      forward ? 'Fwd: ' + selected.subject : 'Weekend plans';
+    text.value = forward ? '\n\n' + selected.from + '\n' + selected.text : '';
+    draft.hidden = false;
+    pane.scrollTop = 0;
+    text.focus({preventScroll: true});
+    text.setSelectionRange(0, 0);
+  }
+
+  panel.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    const action = button.dataset.action;
+    notice.hidden = true;
+    if (action === 'show-map') return openMap();
+    if (action === 'compose' || action === 'reply' || action === 'forward') return compose(action);
+    if (action === 'discard') {
+      closeDraft();
+      find('[data-action="compose"]').focus({preventScroll: true});
+      return;
+    }
+    if (action === 'undo') {
+      selected = undo.message;
+      selected.folder = undo.folder;
+      picker.value = undo.view;
+      search.value = undo.query;
+      undo = undefined;
+    } else if (action === 'star') {
+      selected.starred = !selected.starred;
+    } else if (action === 'archive' || action === 'trash') {
+      undo = {message: selected, folder: selected.folder, view: picker.value, query: search.value};
+      selected.folder = action === 'trash' ? 'Trash' : 'Archive';
+      notice.querySelector('span').textContent = action === 'trash' ? 'Moved to Trash' : 'Archived';
+      notice.hidden = false;
+    }
+    render();
+  });
+  render();
+}
+
+function setupDemoDialog(map, stop) {
+  const dialog = document.querySelector('#mailbox-view');
+  const home = map.parentElement;
+  const expand = map.querySelector('.expand-demo');
+  function setLabel(label) {
+    expand.title = label;
+    expand.querySelector('span').textContent = dialog.contains(map) ? 'Close' : 'Expand';
+    expand.setAttribute('aria-label', label);
+  }
+  expand.addEventListener('click', () => {
+    if (dialog.open) return dialog.close();
+    stop();
+    home.style.minHeight = home.offsetHeight + 'px';
+    dialog.append(map);
+    setLabel('Close expanded demo');
+    dialog.showModal();
+    expand.focus({preventScroll: true});
+  });
+  dialog.addEventListener('close', () => {
+    home.prepend(map);
+    home.style.removeProperty('min-height');
+    setLabel('Expand demo');
+    expand.focus({preventScroll: true});
+  });
+}
+
 // A page-only comparison. Switching the sample never selects a different download.
 function setupEditions(map) {
   const stage = map.querySelector('#demo-stage');
@@ -170,11 +344,27 @@ function setupEditions(map) {
   let drag;
   let moved = false;
 
+  const back = lite.querySelector('.back-to-mail');
+  const mapButton = reader.querySelector('[data-action="show-map"]');
+  function overview(open) {
+    map.classList.toggle('view-map', open);
+    lite.inert = full && !open;
+    reader.inert = !full || open;
+  }
+  setupInbox(reader, () => {
+    overview(true);
+    back.focus({preventScroll: true});
+  });
+  back.addEventListener('click', () => {
+    overview(false);
+    mapButton.focus({preventScroll: true});
+  });
+  setupDemoDialog(map, stop);
+
   function show(isFull) {
     full = isFull;
     map.classList.toggle('is-full', full);
-    lite.inert = full;
-    reader.inert = !full;
+    overview(false);
     for (const mode of modes) {
       mode.setAttribute('aria-pressed', String((mode.dataset.edition === 'full') === full));
     }
@@ -202,7 +392,7 @@ function setupEditions(map) {
     function advance() {
       show(!full);
       remaining--;
-      if (remaining) timer = setTimeout(advance, full ? 6200 : 4200);
+      if (remaining) timer = setTimeout(advance, full ? 8500 : 4200);
       else stop();
     }
     if (automatic || resuming) timer = setTimeout(advance, resuming ? 2500 : 3400);
@@ -237,9 +427,19 @@ function setupEditions(map) {
   stage.addEventListener('focusin', manualControl);
   stage.addEventListener('pointerdown', manualControl);
   stage.addEventListener('click', manualControl);
-  lite.addEventListener('pointermove', () => {
+  stage.addEventListener('pointermove', () => {
     if (remaining) stop();
   }, {passive: true});
+
+  // A direct link to the reader should stay there, even when autoplay is enabled.
+  function openReaderLink() {
+    if (location.hash !== '#full-demo') return;
+    stop();
+    show(true);
+    map.scrollIntoView({block: 'center'});
+  }
+  window.addEventListener('hashchange', openReaderLink);
+  openReaderLink();
 
   // Use the rendered position so reversing a slide mid-animation stays smooth.
   bar.addEventListener('pointerdown', event => {
