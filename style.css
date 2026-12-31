@@ -143,6 +143,11 @@ main{overflow:clip}
 .port-row{gap:10px 24px;flex-wrap:wrap;font-size:14px}
 .port-row h3{gap:8px;font:600 15px Inter,sans-serif;letter-spacing:-.01em}
 .port-row .icon{color:var(--muted)}
+.portable-note,.portable-links,.release-shot figcaption{font-size:14px;margin-top:10px}
+.portable-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.release-shot{margin-top:20px}
+.release-shot a:focus-visible{outline-offset:4px}
+.release-shot img{height:auto}
 summary{font-weight:560;color:var(--accent)}
 #verify{font-size:14px;margin-top:12px}
 #verify summary{font-weight:450;color:var(--muted);width:fit-content}

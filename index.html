@@ -7,7 +7,7 @@
   <meta name="description" content="Map your inbox and organize Gmail in bulk. Download SkimMail Full or Lite for free on the Microsoft Store, or choose a portable EXE.">
   <meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" />
   <link rel="icon" type="image/png" sizes="256x256" href="skimmail.png">
-  <link rel="stylesheet" href="style.css?v=208">
+  <link rel="stylesheet" href="style.css?v=209">
   <script defer src="site.js?v=208"></script>
 </head>
 <body>
@@ -214,15 +214,17 @@
   <div id="portable">
     <div class="port-row">
       <h3><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Portable alternatives</h3>
-      <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.1.0/SkimMail.exe">Full EXE · 2.0.1.0</a>
-      <a id="lite-exe" href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.14.0/SkimMail.exe">Lite EXE · 1.0.14.0</a>
+      <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.3.0/SkimMail.exe">Full EXE · 2.0.3.0</a>
+      <a id="lite-exe" href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.17.0/SkimMail.exe">Lite EXE · 1.0.17.0</a>
     </div>
+    <p class="portable-note">Already have the Store edition? Update it through the Store. The matching EXE stays closed.</p>
+    <div class="portable-links"><a href="#portable-features">What’s new in both EXEs</a><a href="#upgrade">Move an existing mailbox</a></div>
     <details id="verify">
       <summary>Both EXEs are unsigned. Check SHA-256 checksums and release notes</summary>
       <p>These downloads require .NET Framework 4.8. Both are named <strong>SkimMail.exe</strong>, so save each in its own folder. Windows may warn about the publisher.</p>
       <p>In the download folder, run <code>Get-FileHash .\SkimMail.exe</code> in PowerShell. Match the SHA-256 result to your edition before opening it.</p>
-      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.1.0">Full 2.0.1.0 release notes</a><br><code>565AD551F9B9C8EEC9637C5B72E79C5062B897A646901B1E2596291A605ECB48</code></p>
-      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.14.0">Lite 1.0.14.0 release notes</a><br><code>0B00A5B09E21D18607D84D3EB38D3E32FC90F8C16A72A7F88C9BC2EF9E12DB44</code></p>
+      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.3.0">Full 2.0.3.0 release notes</a><br><code>23D28D1B0D5555E8D0F254B699A134674A9EE9497A5B7D09A56333233817739E</code></p>
+      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.17.0">Lite 1.0.17.0 release notes</a><br><code>CD41A2C1CC2A923741AB2C2A0F3E3E4882B6817FFBD98E5ED6F1B84006EB28BD</code></p>
     </details>
   </div>
 </section>
@@ -321,13 +323,27 @@
   <div><small>Windows guide</small><h2>Get started</h2><p>Install one edition, then sign in with Google or explore a practice inbox offline.</p></div>
   <div class="questions">
 <details id="install"><summary>Install or switch editions</summary>
-<p><strong>Already running SkimMail?</strong> Finish drafts, review pending changes and choose <strong>Lock &amp; exit</strong> or <strong>Exit SkimMail</strong> in the tray. Closing the window can leave it running. Only one edition can run at a time.</p>
+<p><strong>Already running SkimMail?</strong> Finish drafts, review pending changes and choose <strong>Lock &amp; exit</strong> or exit from the tray before updating. Closing the window can leave it running.</p>
 <ol>
 <li><strong>Install from the Microsoft Store.</strong> Choose <a href="#full">SkimMail Full</a> for reading and sending or <a href="#manage">SkimMail Lite</a> for management only. Open your edition from the Start menu.</li>
 <li><strong>Prefer a portable EXE?</strong> Choose your edition under <a href="#portable">Portable alternatives</a>. Both files are named <strong>SkimMail.exe</strong>. Keep them in separate folders and check the <a href="#verify">SHA-256 checksum</a> before opening. The unsigned EXEs require .NET Framework 4.8. Windows may warn about the publisher.</li>
 <li><strong>Choose how to start.</strong> Sign in with Google or open an offline archive. Google shows the name SkimMail for both editions. No developer setup is needed.</li>
 </ol>
-<p>Each Store edition has its own local cache and PIN. The two portable editions share a cache and PIN with each other. When switching, review pending changes in the old copy first. You may need to sign in again and create a PIN.</p>
+<p>The Store and portable downloads update separately. If you already have the same edition from the Store, open it from Start. The new portable EXE will defer to that installation.</p>
+</details>
+<details id="portable-features"><summary>What’s new in Full 2.0.3.0 and Lite 1.0.17.0?</summary>
+<p><strong>Use both editions together.</strong> These portable releases allow one running copy of Full and one of Lite. Each has its own encrypted mailbox, PIN, sign-in and pending edits. Changes you apply to the same Gmail account still sync across both.</p>
+<p><strong>Check before you act.</strong> The Messages toolbar shows your selection count. Messages and Review follow your Windows time zone. Older rows may show only a date until Sync retrieves their timestamps. A 24-hour clock ticks beside <strong>Lock &amp; exit</strong>.</p>
+<figure class="release-shot"><a href="portable-selection.png"><img class="preview" loading="lazy" src="portable-selection.png" width="1380" height="849" alt="Sample mailbox with 37,281 messages selected and the local clock beside Lock and exit."></a><figcaption>Sample mailbox · <a href="portable-selection.png">View full size</a></figcaption></figure>
+<p><strong>Take a screenshot.</strong> In an open mailbox choose <strong>Settings → Allow screenshots for 60 seconds</strong>. Screen sharing and recording can capture visible mail during this time. Choose <strong>Stop now</strong> to restore protection early. The PIN window stays protected.</p>
+</details>
+<details id="upgrade"><summary>Keep your mailbox when updating a portable copy</summary>
+<p>Older portable versions shared one mailbox. Only one edition can take it over. Close the old copy and open the new edition where you want to keep your mail.</p>
+<ol>
+<li>If you trust the previous installation, confirm the transfer and enter your existing PIN. SkimMail verifies the new copy before removing the old cache and PIN record. Choose <strong>No</strong> to leave the original files in place under their existing expiry policy.</li>
+<li>Your mailbox opens offline. Check pending edits in <strong>Review</strong> before turning Sync on. If you use Windows Hello, enable it again in Settings.</li>
+<li>Set up the other edition separately if you want to use both. Future updates of the same portable edition keep your profile. Builds with the version check block downgrades.</li>
+</ol>
 </details>
 <details id="account"><summary>Sign in with Google and set a PIN</summary>
 <p>SkimMail starts with <strong>Include reading, sending and Gmail edits</strong> checked. Lite calls this <strong>Include Gmail edits at sign-in</strong>. Clear it to scan metadata only. Choose <strong>Sign in with Google</strong>. If you previously granted metadata access only, Google will ask once when you enable editing. Review permissions in your browser. Return to SkimMail and confirm a <strong>4-digit or 6-digit PIN</strong> before the first scan. We recommend six random digits. Windows Hello is optional.</p>
