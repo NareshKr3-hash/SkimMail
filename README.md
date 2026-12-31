@@ -9,18 +9,45 @@ Organize Gmail on a map. Find the senders taking up space, apply changes to a gr
 
 **Portable alternatives**
 
-- [SkimMail Full EXE · 2.0.3.0](https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.3.0/SkimMail.exe) · [Full release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.3.0)
-- [SkimMail Lite EXE · 1.0.17.0](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.17.0/SkimMail.exe) · [Lite release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.17.0)
+- [SkimMail Full EXE · 2.1.0.0](https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.1.0.0/SkimMail.exe) · [Full release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.1.0.0)
+- [SkimMail Lite EXE · 1.1.0.0](https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.1.0.0/SkimMail.exe) · [Lite release notes](https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.1.0.0)
 
-Both EXEs are unsigned and require .NET Framework 4.8. **Already installed this edition from the Store?** Open it from Start and update it through the Store. The matching portable EXE stays closed. Store updates arrive separately. GitHub’s source archives contain the website files.
+Both EXEs are unsigned and require .NET Framework 4.8. **Already installed this edition from the Store?** Open it from Start and update it through the Store. Store updates arrive separately. To switch to a portable EXE, first choose **Lock & exit** in the Store copy. Store and portable profiles have separate sign-ins, PINs and pending changes. GitHub’s source archives contain the website files.
 
 > **Google has not verified SkimMail or its Gmail permissions.** Google may warn you or block access. To explore without connecting an account, [download the practice inbox](https://nareshkr3-hash.github.io/SkimMail/SkimMail-sample.mbox) and choose **Open MBOX file**. Its 120 messages are fictional.
 
 [Website](https://nareshkr3-hash.github.io/SkimMail/) · [Meet SkimMail 2.0](https://nareshkr3-hash.github.io/SkimMail/#video) · [Watch on YouTube](https://youtu.be/3YIaqzb6AM0) · [Privacy](https://nareshkr3-hash.github.io/SkimMail/privacy.html) · [Terms](https://nareshkr3-hash.github.io/SkimMail/terms.html)
 
-## New in the portable downloads
+## What’s new in Full 2.1.0.0 and Lite 1.1.0.0
 
-**Full 2.0.3.0 and Lite 1.0.17.0** can run side by side. Each edition allows one running copy and keeps its own encrypted mailbox, PIN, saved sign-in and pending changes. If both connect to the same Gmail account, changes applied to Gmail will still appear in both.
+These changes are in the [portable downloads](https://nareshkr3-hash.github.io/SkimMail/#portable). Check **Help (?)** for your installed version. The Microsoft Store may still offer an earlier release.
+
+- **Subscription Manager.** Switch from **Mailbox** to **Subscriptions** to see which lists send the most mail each month, compare storage and review unsubscribe options.
+- **Background queue.** Keep browsing and add another job while the first group syncs. One status bar shows completed and remaining messages, waiting jobs and the local clock. [See the sample queue](background-queue.png).
+- **Two storage views.** With Google storage connected, the full header shows account usage. Click the small meter to switch between used and free space and a breakdown by service.
+- **Sync around your initial.** Click the arrows for one check. They rotate during sync. Click **Sync on** or **Sync off** below your name to change automatic syncing.
+- **Switch between Store and portable.** You can keep both installed. Exit one before starting the other. Only one copy of an edition can run at a time. Older versions may require exiting both editions first.
+
+![SkimMail Full showing the smaller Gmail, Other and Free storage meter inside the full-width header, with sample data](storage-header.png)
+
+[Explore what’s new on the website](https://nareshkr3-hash.github.io/SkimMail/#whats-new)
+
+## Manage subscriptions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="subscriptions-dark.png">
+  <img src="subscriptions-light.png" alt="Subscription Manager with ten sample mailing lists, monthly counts, storage and opt-out availability.">
+</picture>
+
+1. Choose **Subscriptions** and select a month. The monthly count changes. Total messages, estimated storage and latest mail still cover all months in your filtered view. Existing mail can take time to appear while Sync checks older headers.
+2. To remove mail, choose **Trash mail**. Review the count and any starred messages. The default targets this list across all months in the current view. The wider sender option can include unrelated mail across loaded folders. Messages with pending edits are skipped.
+3. To stop future mail, choose **Unsubscribe** if available. Verify the sender and destination first. A link can identify you or unsubscribe you immediately. An email request opens a draft in your mail app for you to send. **Opened** means Windows opened the destination. Only the sender can confirm the result.
+
+Past messages can appear even after you unsubscribe. Unsubscribing leaves existing mail in place. Trashing messages leaves your subscription unchanged. [Privacy details](https://nareshkr3-hash.github.io/SkimMail/privacy.html#subscriptions)
+
+## Profiles, time and screenshots
+
+**Full 2.1.0.0 and Lite 1.1.0.0** can run side by side. Each edition allows one running copy and keeps its own encrypted mailbox, PIN, saved sign-in and pending changes. If both connect to the same Gmail account, changes applied to Gmail will still appear in both.
 
 - **Check your selection.** The Messages toolbar shows how many messages you’ve selected before you act on them.
 - **See local time.** Messages and Review use your Windows time zone. Older messages may show only a date until Sync retrieves their timestamps. A 24-hour clock beside **Lock & exit** shows hours, minutes and seconds.
@@ -48,7 +75,7 @@ Both EXEs are unsigned and require .NET Framework 4.8. **Already installed this 
 
 **Sending is immediate.** Choose **Review send**, check the actual recipient and content, then **Keep editing** or **Send now**. The 30-second Undo window only covers mailbox edits. If delivery is uncertain, check Sent in Gmail before retrying.
 
-The background scan still reads metadata. The 2.0 reader uses Gmail’s [modify permission](https://developers.google.com/workspace/gmail/api/auth/scopes) to open the selected message on demand, retrieve files and send confirmed mail. Metadata-only access cannot do this. Opening mail can still contact Gmail with background Sync paused. Message bodies, previews and drafts stay out of the saved index. [How the reader handles your data](https://nareshkr3-hash.github.io/SkimMail/privacy.html#reader)
+The background scan still reads metadata. The reader uses Gmail’s [modify permission](https://developers.google.com/workspace/gmail/api/auth/scopes) to open the selected message on demand, retrieve files and send confirmed mail. Metadata-only access cannot do this. Opening mail can still contact Gmail with background Sync paused. Message bodies, previews and drafts stay out of the saved index. [How the reader handles your data](https://nareshkr3-hash.github.io/SkimMail/privacy.html#reader)
 
 ## Explore the mailbox map in both editions
 
@@ -69,6 +96,8 @@ Compare the same simulated mailbox in [Messages](mailbox-preview.png) and [Stora
 
 ### Updating a portable copy
 
+If you already use portable Full 2.0.3.0 or Lite 1.0.17.0, exit and replace the EXE for that edition to keep your profile. Review pending changes after restarting.
+
 Earlier portable versions of Lite and Full shared one mailbox. Open the new edition you want to keep that mailbox in first. If you trust the previous installation, confirm the one-time transfer and enter its PIN. SkimMail verifies the new copy before removing the old cache and PIN record. Choosing **No** leaves the original files in place with their existing expiry deadline.
 
 The transferred mailbox opens offline. Check **Review**, turn on Sync when ready and set up Windows Hello again in Settings if you use it. The other edition starts with its own setup. Future updates within the same edition and distribution keep the profile. Builds with the new version check refuse to open a profile last used by a newer build.
@@ -80,8 +109,8 @@ From your download folder, run `Get-FileHash .\SkimMail.exe` in PowerShell. Comp
 
 | Edition | SHA-256 for SkimMail.exe |
 | --- | --- |
-| SkimMail Full 2.0.3.0 | `23D28D1B0D5555E8D0F254B699A134674A9EE9497A5B7D09A56333233817739E` |
-| SkimMail Lite 1.0.17.0 | `CD41A2C1CC2A923741AB2C2A0F3E3E4882B6817FFBD98E5ED6F1B84006EB28BD` |
+| SkimMail Full 2.1.0.0 | `11B45E4A58371B25ECCAB9687545CB13A4032B5723C61C7FA7BA496F398BA4F6` |
+| SkimMail Lite 1.1.0.0 | `C351CB3D69BE22639C2FDB8551CE7A4A1C1AB59F98B40641B80B1C145644D071` |
 
 </details>
 
@@ -97,14 +126,14 @@ From your download folder, run `Get-FileHash .\SkimMail.exe` in PowerShell. Comp
 
 **Already connected** — Choose **Unlock and sync**, turn on Sync and click the storage figures in the header. Choose **Connect Google storage** and approve the request with the same Google account. Let any pending countdown finish or cancel it first.
 
-This uses the Google Drive API’s app data folder permission (`drive.appdata`). Each edition requests only quota figures, keeps them in memory and does not list, read or write your Drive files. The header refreshes about every five minutes during sync or when you choose **Sync now**.
+This uses the Google Drive API’s app data folder permission (`drive.appdata`). Each edition requests only quota figures, keeps them in memory and does not list, read or write your Drive files. The header refreshes about every five minutes during sync. Click the arrows around your initial to check sooner while Sync is on.
 
-- **Available** is the space left after usage across all Google services. If Google omits a Gmail breakdown, Gmail shows a dash and **All used** shows combined usage.
-- **Indexed est.** estimates the messages loaded on this PC. The map also uses message size estimates, so its totals can differ from Google's figures. For MBOX files the header compares the filtered selection with the whole archive.
+- **Free space** accounts for all Google services. The two meters need both a usage figure and a limit. A breakdown appears only when Google reports Gmail’s share.
+- **Indexed mail** estimates the size of messages loaded on this PC. The map also uses message size estimates, so its totals can differ from Google's figures. For MBOX files the header compares the filtered selection with the whole archive.
 
 ## Explore while mail loads
 
-- **Sync starts on.** Large mailboxes can take time. Browse the first results while the scan continues. Encrypted checkpoints let you resume. The app checks for changes about once a minute while connected. **Sync now** requests an earlier check.
+- **Sync starts on.** Large mailboxes can take time. Browse the first results while the scan continues. Encrypted checkpoints let you resume. The app checks for changes about once a minute while connected. Click the arrows around your initial for a one-time check. With Sync off, this leaves pending edits in Review.
 - Compare **Messages** with **Storage**. Group by sender, type, domain, year or Gmail label. Click a block to filter. Group actions cover only loaded messages matching your filters at that moment. Categories and tile sizes are estimates. With Lite, open Gmail to read a message or check an attachment before acting.
 - Right-click a block to star, unstar, archive, label, move or delete. Delete moves messages to Gmail Trash after confirmation. You can also select individual rows.
 - Switch between [light](welcome.png) and [dark](welcome-dark.png) modes. Choose Manrope + Inter, Inter or Georgia + Inter on the welcome screen.
@@ -126,7 +155,11 @@ Folder changes have a separate 30-second countdown. Use **Undo** or **Cancel que
 
 ## Control when changes reach Gmail
 
-**With Sync on and edit permission, new edits can apply automatically after a 30-second Undo window even in the tray.** Another action restarts the timer. Choose **Undo** for the last action or **Cancel queued** for the entire countdown batch. Trash requires separate confirmation. Try a single noncritical message first.
+**With Sync on and edit permission, new edits can apply automatically after a 30-second Undo window even in the tray.** In the new portable versions, each job has its own countdown. Choose **Undo** before a job starts. Trash requires separate confirmation. Try a single noncritical message first.
+
+- Click the waiting count to cancel an individual job. **Cancel waiting** clears all waiting jobs and leaves the active job running.
+- **Pause** takes effect after the current message. You can still queue other messages. Choose **Resume** to continue.
+- **Stop & review** leaves completed changes in Gmail and holds unsent edits in Review. If you exit, check Review for remaining changes when you reopen.
 
 The Sync button is green when on and red when off. A green border means Gmail editing is on. A yellow border means editing is paused or unavailable. Pausing edits lets you keep incoming sync on.
 
@@ -136,7 +169,7 @@ Manual Apply covers the **entire queue across filters**. Discard unwanted change
 
 ## Privacy and the system tray
 
-The scan reads your account address, sender, subject, dates, mailing list ID, labels, message and history IDs and estimated sizes. It skips bodies and attachments. Gmail edit permission also allows reading and sending mail. SkimMail Lite cannot send mail or permanently delete messages. Both editions connect directly to Google for Gmail and storage, with no SkimMail server, analytics or AI processing. In the full version, choosing **Show images** can also contact external image hosts. Both downloads include the shared desktop OAuth registration. It can be extracted and used to identify another client as SkimMail, but cannot grant mailbox access on its own.
+The scan reads your account address, sender, subject, dates, mailing list details, labels, message and history IDs and estimated sizes. It skips bodies and attachments. Gmail edit permission also allows reading and sending mail. SkimMail Lite cannot send mail or permanently delete messages. Both editions connect directly to Google for Gmail and storage, with no SkimMail server, analytics or AI processing. In the full version, choosing **Show images** can also contact external image hosts. Both downloads include the shared desktop OAuth registration. It can be extracted and used to identify another client as SkimMail, but cannot grant mailbox access on its own.
 
 Windows encrypts the Gmail index, pending edits and Google refresh token locally. Short-lived access tokens stay in memory. The new portable profiles live under `%LOCALAPPDATA%\SkimMail\Profiles` in `Full.Portable` and `Lite.Portable`. Store editions keep separate local data. Use **Settings** to change your PIN, open saved mail offline or erase this profile’s local Gmail data.
 

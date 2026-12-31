@@ -7,7 +7,7 @@
   <meta name="description" content="Map your inbox and organize Gmail in bulk. Download SkimMail Full or Lite for free on the Microsoft Store, or choose a portable EXE.">
   <meta name="google-site-verification" content="n3vRItEvaLY82JKxkFDCCrHMsbdP3vwBfF263B3YSTk" />
   <link rel="icon" type="image/png" sizes="256x256" href="skimmail.png">
-  <link rel="stylesheet" href="style.css?v=209">
+  <link rel="stylesheet" href="style.css?v=210">
   <script defer src="site.js?v=208"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
       <a class="primary" href="https://apps.microsoft.com/detail/9NFXCHN4TT8W" aria-label="Download from Microsoft Store — SkimMail Full"><svg class="icon microsoft" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><g stroke="none"><path d="M1 1h10.5v10.5H1z" fill="#f25022"/><path d="M12.5 1H23v10.5H12.5z" fill="#7fba00"/><path d="M1 12.5h10.5V23H1z" fill="#00a4ef"/><path d="M12.5 12.5H23V23H12.5z" fill="#ffb900"/></g></svg> Download from Microsoft Store</a>
       <a class="watch" href="#video"><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path stroke="none" d="M10 7.75 16.5 12 10 16.25z" fill="currentColor"/></svg> Watch tour</a>
     </div>
-    <p class="options">SkimMail Full <span>·</span> <a href="#manage">Get Lite</a> <span>·</span> <a href="#portable">Portable EXEs</a></p>
+    <p class="options">SkimMail Full <span>·</span> <a href="#manage">Get Lite</a> <span>·</span> <a href="#portable">Portable EXEs</a> <span>·</span> <a href="#whats-new">What’s new</a></p>
   </div>
   <div class="demo">
     <div class="map" role="region" aria-label="Interactive comparison of the two SkimMail editions" hidden>
@@ -214,19 +214,47 @@
   <div id="portable">
     <div class="port-row">
       <h3><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Portable alternatives</h3>
-      <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.0.3.0/SkimMail.exe">Full EXE · 2.0.3.0</a>
-      <a id="lite-exe" href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.0.17.0/SkimMail.exe">Lite EXE · 1.0.17.0</a>
+      <a href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v2.1.0.0/SkimMail.exe">Full EXE · 2.1.0.0</a>
+      <a id="lite-exe" href="https://github.com/NareshKr3-hash/SkimMail/releases/download/v1.1.0.0/SkimMail.exe">Lite EXE · 1.1.0.0</a>
     </div>
-    <p class="portable-note">Already have the Store edition? Update it through the Store. The matching EXE stays closed.</p>
-    <div class="portable-links"><a href="#portable-features">What’s new in both EXEs</a><a href="#upgrade">Move an existing mailbox</a></div>
+    <p class="portable-note">Check <strong>Help (?)</strong> for your version. Store updates arrive separately. To switch to the EXE, choose <strong>Lock &amp; exit</strong> in the Store app first. Store and portable copies have separate sign-ins, PINs and queues.</p>
+    <div class="portable-links"><a href="#whats-new">What’s new in both EXEs</a><a href="#upgrade">Move an existing mailbox</a></div>
     <details id="verify">
       <summary>Both EXEs are unsigned. Check SHA-256 checksums and release notes</summary>
       <p>These downloads require .NET Framework 4.8. Both are named <strong>SkimMail.exe</strong>, so save each in its own folder. Windows may warn about the publisher.</p>
       <p>In the download folder, run <code>Get-FileHash .\SkimMail.exe</code> in PowerShell. Match the SHA-256 result to your edition before opening it.</p>
-      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.0.3.0">Full 2.0.3.0 release notes</a><br><code>23D28D1B0D5555E8D0F254B699A134674A9EE9497A5B7D09A56333233817739E</code></p>
-      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.0.17.0">Lite 1.0.17.0 release notes</a><br><code>CD41A2C1CC2A923741AB2C2A0F3E3E4882B6817FFBD98E5ED6F1B84006EB28BD</code></p>
+      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v2.1.0.0">Full 2.1.0.0 release notes</a><br><code>11B45E4A58371B25ECCAB9687545CB13A4032B5723C61C7FA7BA496F398BA4F6</code></p>
+      <p><a href="https://github.com/NareshKr3-hash/SkimMail/releases/tag/v1.1.0.0">Lite 1.1.0.0 release notes</a><br><code>C351CB3D69BE22639C2FDB8551CE7A4A1C1AB59F98B40641B80B1C145644D071</code></p>
     </details>
   </div>
+</section>
+<section class="feature wrap area" id="whats-new" aria-labelledby="update-title">
+  <div class="feature-copy">
+    <small>Portable · Full 2.1.0.0 &amp; Lite 1.1.0.0</small>
+    <h2 id="update-title">What’s new</h2>
+    <p><strong>Find your busiest subscriptions.</strong> Compare mailing lists by month, total messages or space used. Review an unsubscribe link or clear mail from a list. You can do either independently.</p>
+    <p><strong>Keep working during cleanup.</strong> Queue another group while Gmail processes the first. The bottom bar shows progress and lets you pause, resume or stop to review what’s left.</p>
+    <p><strong>See your storage at a glance.</strong> <a href="#quota">Connect Google storage</a> for a full-width display and a smaller meter. Click the meter for a breakdown. Click the arrows around your initial to check mail once, or the switch below your name to turn automatic sync on or off.</p>
+    <p><a href="#subscriptions">How subscriptions work</a> · <a href="#groups">Manage the queue</a></p>
+  </div>
+  <figure>
+    <fieldset class="compare">
+      <legend>Sample mailbox views</legend>
+      <input type="radio" id="show-lists" name="update-view" checked><label for="show-lists">Subscriptions</label>
+      <input type="radio" id="show-queue" name="update-view"><label for="show-queue">Background queue</label>
+      <div class="list-shot">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="subscriptions-dark.png">
+          <img class="preview" loading="lazy" src="subscriptions-light.png" width="1280" height="800" alt="Subscription Manager showing monthly volume, storage and available opt-outs for ten fictional lists.">
+        </picture>
+        <p>Sample inbox · <a href="subscriptions-light.png">Light</a> · <a href="subscriptions-dark.png">Dark</a> · <a href="storage-header.png">Storage detail</a></p>
+      </div>
+      <div class="queue-shot">
+        <a href="background-queue.png"><img class="preview" loading="lazy" src="background-queue.png" width="1289" height="804" alt="A simulated Trash job shows 850 of 4,000 messages processed, with Pause and Stop &amp; review controls."></a>
+        <p>Sample cleanup · <a href="background-queue.png">View full size</a></p>
+      </div>
+    </fieldset>
+  </figure>
 </section>
 <section class="tour wrap area" id="video">
   <div>
@@ -329,16 +357,21 @@
 <li><strong>Prefer a portable EXE?</strong> Choose your edition under <a href="#portable">Portable alternatives</a>. Both files are named <strong>SkimMail.exe</strong>. Keep them in separate folders and check the <a href="#verify">SHA-256 checksum</a> before opening. The unsigned EXEs require .NET Framework 4.8. Windows may warn about the publisher.</li>
 <li><strong>Choose how to start.</strong> Sign in with Google or open an offline archive. Google shows the name SkimMail for both editions. No developer setup is needed.</li>
 </ol>
-<p>The Store and portable downloads update separately. If you already have the same edition from the Store, open it from Start. The new portable EXE will defer to that installation.</p>
+<p>The Store and portable downloads update separately. Open <strong>Help (?)</strong> to check your version. You can keep both installed, but only one copy of each edition can run at a time. Exit older releases before switching. Each distribution keeps its own local profile. Changes applied to the same Gmail account appear in both.</p>
 </details>
-<details id="portable-features"><summary>What’s new in Full 2.0.3.0 and Lite 1.0.17.0?</summary>
+<details id="subscriptions"><summary>Review subscriptions and unsubscribe</summary>
+<p>Choose <strong>Subscriptions</strong> next to Mailbox. SkimMail uses message headers to identify likely mailing lists. A past email can appear even if you’ve already unsubscribed. Older messages may appear gradually as Sync checks their headers.</p>
+<p>Pick a month to compare frequency. The total, storage and latest message still cover all months in the current view. <strong>Trash mail</strong> defaults to the selected list across all months. The wider sender option can include unrelated mail in other loaded folders. Check the count and starred messages before confirming.</p>
+<p><strong>Unsubscribe</strong> leaves existing mail in place. Check the sender and destination before opening a website or a draft in your mail app. Visiting a link can identify you or unsubscribe you immediately. <strong>Opened</strong> means Windows opened the destination. The sender controls the outcome. <a href="privacy.html#subscriptions">What gets shared</a></p>
+</details>
+<details id="portable-features"><summary>Run both editions and take a screenshot</summary>
 <p><strong>Use both editions together.</strong> These portable releases allow one running copy of Full and one of Lite. Each has its own encrypted mailbox, PIN, sign-in and pending edits. Changes you apply to the same Gmail account still sync across both.</p>
 <p><strong>Check before you act.</strong> The Messages toolbar shows your selection count. Messages and Review follow your Windows time zone. Older rows may show only a date until Sync retrieves their timestamps. A 24-hour clock ticks beside <strong>Lock &amp; exit</strong>.</p>
 <figure class="release-shot"><a href="portable-selection.png"><img class="preview" loading="lazy" src="portable-selection.png" width="1380" height="849" alt="Sample mailbox with 37,281 messages selected and the local clock beside Lock and exit."></a><figcaption>Sample mailbox · <a href="portable-selection.png">View full size</a></figcaption></figure>
 <p><strong>Take a screenshot.</strong> In an open mailbox choose <strong>Settings → Allow screenshots for 60 seconds</strong>. Screen sharing and recording can capture visible mail during this time. Choose <strong>Stop now</strong> to restore protection early. The PIN window stays protected.</p>
 </details>
 <details id="upgrade"><summary>Keep your mailbox when updating a portable copy</summary>
-<p>Older portable versions shared one mailbox. Only one edition can take it over. Close the old copy and open the new edition where you want to keep your mail.</p>
+<p>Updating from portable Full 2.0.3.0 or Lite 1.0.17.0? Exit that app and open the new EXE of the same edition to keep your profile. Check Review before applying pending edits. Earlier portable versions shared one mailbox. If prompted to transfer it, choose the edition you want to keep it in.</p>
 <ol>
 <li>If you trust the previous installation, confirm the transfer and enter your existing PIN. SkimMail verifies the new copy before removing the old cache and PIN record. Choose <strong>No</strong> to leave the original files in place under their existing expiry policy.</li>
 <li>Your mailbox opens offline. Check pending edits in <strong>Review</strong> before turning Sync on. If you use Windows Hello, enable it again in Settings.</li>
@@ -354,13 +387,13 @@
 </details>
 <details id="quota"><summary>Connect Google storage</summary>
 <p>On first sign-in, select <strong>Show Google storage at sign-in</strong>. It’s optional and off by default. If you’ve already signed in, turn on Sync, click the storage figures at the top and choose <strong>Connect Google storage</strong>. Use the same Google account in your browser.</p>
-<p>Google asks for permission to use SkimMail’s app data folder in Drive. Each edition requests only storage figures, holds them in memory and never lists, reads or writes your Drive files. The header refreshes about every five minutes during sync. Choose <strong>Sync now</strong> to refresh sooner.</p>
+<p>Google asks for permission to use SkimMail’s app data folder in Drive. Each edition requests only storage figures, holds them in memory and never lists, reads or writes your Drive files. The header refreshes about every five minutes during sync. Click the arrows around your initial to refresh sooner while Sync is on.</p>
 <details><summary>Why can the map and Google storage totals differ?</summary>
-<p>Google reports your account limit and combined usage. Available space takes all services into account. If Google omits the Gmail breakdown, Gmail shows a dash and <strong>All used</strong> shows combined usage.</p>
-<p>The map estimates sizes for the messages loaded on this PC that match your filters. <strong>Indexed est.</strong> means the header is using a local estimate. When you open an MBOX file, the bar compares the selection with the whole archive.</p></details>
+<p>Google reports your account limit and combined usage. Available space takes all services into account. The two meters appear when Google reports both usage and a limit. Click the small meter to see Gmail, other services and free space if Google provides a breakdown.</p>
+<p>The map estimates sizes for the messages loaded on this PC that match your filters. Until storage is connected, the header shows an estimate for indexed mail. When you open an MBOX file, the bar compares the selection with the whole archive.</p></details>
 </details>
 <details id="sync"><summary>Browse mail during the first sync</summary>
-<p>Browse the first batches while the scan continues. With <strong>Sync on</strong>, the app checks for changes about once a minute. Use <strong>Sync now</strong> to check sooner. Large mailboxes can take time. An encrypted checkpoint lets you resume later.</p>
+<p>Browse the first batches while the scan continues. With <strong>Sync on</strong>, the app checks for changes about once a minute. Click the arrows around your initial to check sooner. With Sync off, a one-time check leaves pending edits in Review. Large mailboxes can take time. An encrypted checkpoint lets you resume later.</p>
 <p>Closing a connected dashboard hides it in the Windows tray. Sync and automatic edits can continue. Double-click the tray icon to unlock, or right-click and choose <strong>Exit SkimMail</strong> to quit.</p>
 <p>Choose <a href="welcome.png">light</a> or <a href="welcome-dark.png">dark</a> mode and your preferred font on the welcome screen. The app remembers your choices.</p>
 </details>
@@ -376,12 +409,13 @@
 <ol>
 <li><strong>Find a group.</strong> Compare message counts and estimated storage. Group by sender, domain, message type, year or Gmail label. Click a block to narrow the list or use search. With Lite, open Gmail to check message contents and attachments.</li>
 <li><strong>Stage your changes.</strong> Right-click a block to star, unstar, label, move, archive or delete only the matching messages loaded so far. Delete moves mail to Trash when applied.</li>
-<li><strong>Choose when to sync.</strong> Sync starts on. Green means on and red means off. The border turns green when Gmail editing is on and yellow when it is paused or unavailable. When both are on, new actions can apply automatically after 30 seconds even in the tray. Another action restarts the timer. Choose <strong>Undo</strong> for the last action or <strong>Cancel queued</strong> for the current batch. Trash requires separate confirmation. Edits in an unlocked session do not prompt for a PIN or open Google sign-in.</li>
+<li><strong>Choose when to sync.</strong> Sync starts on. Green means on and red means off. The border turns green when Gmail editing is on and yellow when it is paused or unavailable. When both are on, new actions can apply automatically after 30 seconds even in the tray. Each new job gets its own Undo period. Use <strong>Undo</strong> before the job starts. Open the waiting list to cancel a job or use <strong>Cancel waiting</strong> to clear all waiting jobs. Trash requires separate confirmation. Edits in an unlocked session do not prompt for a PIN or open Google sign-in.</li>
 </ol>
+<p>In the new portable apps, <strong>Pause</strong> waits for the current message to finish. <strong>Resume</strong> continues the queue. <strong>Stop &amp; review</strong> leaves completed changes in Gmail and holds unsent edits in Review. If you exit and reopen, check Review for unfinished edits.</p>
 <h3>Want to review every change?</h3><p>Turn <strong>Sync off</strong> before editing. This pauses new checks and automatic mailbox edits. Requests in progress can finish. Earlier pending edits stay in <strong>Review</strong> when sync resumes. Manual Apply covers the entire queue across filters. Discard unwanted changes first.</p><p>Try a single noncritical message. Undo only works before Gmail applies the edit. If a batch stops, check Gmail before retrying.</p>
 </details>
 <details id="local"><summary>What stays on this PC?</summary>
-<p>The Gmail scan reads your account address, sender, subject, dates, labels, mailing list ID, message and history IDs and estimated sizes. The scan skips bodies and attachments. Google’s edit permission also allows reading and sending mail. SkimMail Lite uses it for mailbox management. The <a href="#reading">full version of SkimMail</a> also uses it to open selected messages and send mail you confirm.</p>
+<p>The Gmail scan reads your account address, sender, subject, dates, labels, mailing list details, message and history IDs and estimated sizes. The scan skips bodies and attachments. Google’s edit permission also allows reading and sending mail. SkimMail Lite uses it for mailbox management. The <a href="#reading">full version of SkimMail</a> also uses it to open selected messages and send mail you confirm.</p>
 <p>The Google refresh token is encrypted with your local index and pending edits. Access tokens stay in memory. Your session key stays in memory while the dashboard is hidden. Use <strong>Lock &amp; exit</strong> to end the session. Choose <strong>Log out</strong> to forget the saved sign-in and lock the cache while keeping pending changes. Both editions connect directly to Google for mail and storage. There is no SkimMail mailbox server or analytics. In the full version, choosing <strong>Show images</strong> also contacts external image hosts.</p>
 </details>
 <details id="cleanup"><summary>When is local data removed?</summary>
