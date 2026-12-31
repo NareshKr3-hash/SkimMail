@@ -180,7 +180,9 @@ kbd{font:580 .88em Inter,sans-serif;color:var(--ink);padding:2px 5px;border-radi
 .compare input:checked+label{background:var(--quiet);color:var(--accent)}
 .compare input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
 .compare div{display:none}
-#counts:checked~.count-shot,#sizes:checked~.size-shot{display:block}
+#counts:checked~.count-shot,#sizes:checked~.size-shot,
+#show-lists:checked~.list-shot,#show-queue:checked~.queue-shot{display:block}
+#whats-new .compare .preview{aspect-ratio:8/5;object-fit:contain;background:var(--paper)}
 .compare p{margin:14px auto 0}
 .three,.choices{display:grid;gap:32px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:15px}
 .reader-notes{grid-column:1/-1;padding-top:6px}
